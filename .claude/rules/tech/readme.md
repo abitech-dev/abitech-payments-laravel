@@ -58,7 +58,7 @@ En este orden; la sección que no aplica se omite.
 | Documentación | tabla `Quiero…` \| `Documento`, con enlaces a `docs/` |
 | Estructura | árbol corto de carpetas, una línea cada una, o su tabla dentro de `<details>` |
 | Contribuir | ramas, PR y comandos de prueba, o enlace a `CONTRIBUTING.md` |
-| Licencia | siempre al final, en tercera persona: «Copyright © 2026 ABItech Perú. Todos los derechos reservados.» y «Software propietario. Las condiciones de uso figuran en LICENSE.» |
+| Licencia | siempre al final, en tercera persona: «Copyright © 2026 ABItech Perú. Todos los derechos reservados.» y «Software propietario. Las condiciones de uso figuran en LICENSE.»; si es abierta, «Licencia MIT, cuyo texto figura en LICENSE.» |
 
 - Mal: «## 🚀 Instalación» y un párrafo que explica qué instalar.
 - Bien: «## Inicio rápido» y un bloque `bash` con el clon y el comando que
@@ -105,3 +105,6 @@ En este orden; la sección que no aplica se omite.
 12. **Plegables.** La referencia larga (todos los comandos, las claves,
     el detalle de carpetas) va en `<details>`, con un `<summary>` que dice
     qué contiene. Lo visible se entiende sin abrir ninguno.
+13. **Paquete publicado.** El de Packagist o npm sigue la plantilla
+    «README de un paquete publicado» de `preparing-repositories`, con
+    `README.en.md` igual. Todos los paquetes se ven y se leen igual.
