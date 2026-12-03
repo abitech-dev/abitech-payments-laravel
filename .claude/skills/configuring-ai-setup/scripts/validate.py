@@ -258,6 +258,42 @@ def validar_referencias(raiz: Path, rutas: list[Path]) -> None:
                 error(f"{ruta.as_posix()}: referencia a «{ref}», que no está en su carpeta")
 
 
+# Lo que solo existe en la máquina de quien configura el proyecto.
+FUERA_DEL_REPOSITORIO = re.compile(
+    r"[A-Za-z]:[/\\][\w.-]|//wsl|~/\.claude|\bsync\.py\b|\bdevkit\.json\b|abitech-devkit-config")
+
+
+MAX_CARACTERES = 80
+
+
+def validar_lineas(ruta: Path) -> None:
+    """Prosa de una regla propia dentro del ancho de `core/08`."""
+    _, cuerpo = leer_frontmatter(ruta.read_text(encoding="utf-8"))
+    largas, en_codigo = 0, False
+    for linea in cuerpo.splitlines():
+        if linea.lstrip().startswith("```"):
+            en_codigo = not en_codigo
+        elif not en_codigo and not linea.lstrip().startswith("|") and len(linea) > MAX_CARACTERES:
+            largas += 1
+    if largas:
+        aviso(f"{ruta.as_posix()}: {largas} líneas de prosa pasan de {MAX_CARACTERES} caracteres")
+
+
+def validar_autocontenido(raiz: Path) -> None:
+    """Un proyecto compartido no nombra nada que quien lo clona no tenga."""
+    if not any((raiz / ".claude" / "rules" / "core").glob("*.md")):
+        return
+    propios = [raiz / "CLAUDE.md", *sorted((raiz / ".claude" / "rules" / "project").rglob("*.md"))]
+    for ruta in propios:
+        if not ruta.exists():
+            continue
+        for numero, linea in enumerate(ruta.read_text(encoding="utf-8", errors="ignore").splitlines(), 1):
+            hallado = FUERA_DEL_REPOSITORIO.search(linea)
+            if hallado:
+                error(f"{ruta.as_posix()}:{numero}: nombra «{hallado.group(0)}», que no viaja con el "
+                      "repositorio; va en CLAUDE.local.md")
+
+
 def referentes_del_proyecto(raiz: Path) -> list[Path]:
     """Archivos cuyas referencias se comprueban en este proyecto."""
     skills = raiz / ".claude" / "skills"
@@ -392,8 +428,31 @@ def costo(raiz: Path, objetivo: str, patrones_excluidos: list[str]) -> None:
         print(f"  {regla.stat().st_size / 1024:6.1f} KB  {regla.as_posix()}")
 
 
+def opcion(argumentos: list[str], nombre: str) -> tuple[str | None, list[str]]:
+    if nombre not in argumentos:
+        return None, argumentos
+    i = argumentos.index(nombre)
+    return argumentos[i + 1], argumentos[:i] + argumentos[i + 2:]
+
+
+def validar_biblioteca(carpeta: Path) -> None:
+    """Reglas y skills que aún no están en ningún proyecto; valen como base."""
+    for subcarpeta in ("tech", "practices"):
+        for regla in sorted((carpeta / subcarpeta).rglob("*.md")):
+            validar_regla(regla, [], es_global=True)
+    for skill in sorted((carpeta / "skills").glob("*/SKILL.md")):
+        validar_skill(skill)
+
+
 def main() -> int:
-    argumentos = sys.argv[1:]
+    # En CI no hay ~/.claude; --base valida la base del repositorio.
+    global GLOBAL
+    base, argumentos = opcion(sys.argv[1:], "--base")
+    biblioteca, argumentos = opcion(argumentos, "--biblioteca")
+    if base:
+        GLOBAL = Path(base).resolve()
+    if biblioteca:
+        validar_biblioteca(Path(biblioteca).resolve())
     objetivos, tope = [], None
     if "--tope" in argumentos:
         i = argumentos.index("--tope")
@@ -422,6 +481,9 @@ def main() -> int:
 
     validar_referencias(raiz, referentes_del_proyecto(raiz))
     validar_duplicados(raiz, patrones_excluidos)
+    validar_autocontenido(raiz)
+    for propia in sorted((raiz / ".claude" / "rules" / "project").rglob("*.md")):
+        validar_lineas(propia)
     validar_nombres(raiz / ".claude")
     validar_repeticion(raiz / ".claude")
     validar_hooks(raiz)

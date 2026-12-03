@@ -8,9 +8,11 @@ paths:
   - "global/rules/**"
   - "global/skills/**"
   - "global/hooks/**"
+  - "agents/**"
+  - "devkit.json"
 ---
 
-# 06. Configuración de Claude Code (instrucciones, skills, hooks)
+# 06. Configuración de los agentes de IA (instrucciones, skills, hooks)
 
 DIRECTIVA: cada cosa en el mecanismo que le corresponde y en un solo
 sitio. Lo que carga en contexto se paga en tokens cada vez: entra solo lo
@@ -30,6 +32,7 @@ que la IA no deduce del código y cuya ausencia la haría equivocarse.
 | Norma de un área del código | regla con `paths` | `.claude/rules/` |
 | Procedimiento o referencia ocasional | skill | `.claude/skills/<nombre>/` |
 | Debe ocurrir siempre, sin criterio de la IA | hook | `settings.json` → `hooks` |
+| Debe cumplirse con cualquier agente o persona | hook de git (`commit-msg`) | `.git/hooks/` o `.husky/` |
 | Prohibir herramientas, comandos o rutas | permisos `deny` | `settings.json` → `permissions` |
 | Tarea que lee mucho y devuelve un resumen | subagente | `.claude/agents/<nombre>.md` |
 | Sistema externo (BD, navegador, tickets) | servidor MCP | `.mcp.json` |
@@ -53,26 +56,40 @@ que la IA no deduce del código y cuya ausencia la haría equivocarse.
 
 - **Una tecnología nunca es global.** Una regla de `~/.claude` carga en
   todo proyecto, y sus `paths` no saben qué stack usa (`**/*.php` sería
-  Laravel en un WordPress). Cada proyecto declara su `stack` en
-  `claude-sync.json`.
+  Laravel en un WordPress). Cada proyecto lleva en su `.claude/`
+  solo las de su stack.
 - **Adaptar sin duplicar.** Lo genérico vive en `tech/`; su aplicación
   (componentes del kit, comandos, medidas) va en `project/` y remite a la
   `tech/` por nombre. Una idea, un archivo.
 - **`project/` concreta o endurece `tech/`, nunca la relaja en
   silencio.** Una excepción se anota en la regla del proyecto con su
   motivo. Ninguna capa concede excepciones de `core/05`.
-- **Repositorio central privado** con la base global y cada proyecto;
-  `sync.py` copia a cada destino (`estado`, `guardar`, `restaurar`). La
-  copia física es obligatoria: una regla de proyecto enlazada desde fuera
-  no se carga.
+- **Repositorio central privado** con la base global y cada proyecto,
+  que se copian a cada destino. La copia física es obligatoria: una
+  regla de proyecto enlazada desde fuera no se carga. Su ruta y sus
+  comandos van en `CLAUDE.local.md` de cada proyecto, que no se
+  versiona.
+- **Una fuente, un adaptador por agente.** Reglas, skills y proyectos se
+  escriben una vez; cada agente los recibe en su formato. Claude Code
+  los lee de `~/.claude`, `CLAUDE.md` y `.claude/`, y Codex de
+  `AGENTS.md` y `.agents/`. Lo que solo entiende una herramienta (ajustes, subagentes)
+  vive en `agents/<agente>/`.
+- **Lo obligatorio, en git.** Un hook de agente avisa solo a ese agente.
+  La norma de commits la hace cumplir el hook `commit-msg` del
+  repositorio, sea quien sea el autor.
 - **Proyecto privado.** `.claude/` y `CLAUDE.md` fuera de su git con
   `.git/info/exclude` (local, no se sube); la base actúa desde
   `~/.claude`. Nunca con `.gitignore`, que delata lo que oculta.
-- **Proyecto compartido.** Versionado en su git para el equipo, con copia
-  literal de la base, sus hooks registrados con `${CLAUDE_PROJECT_DIR}` y
-  sus plugins (`enabledPlugins`, `extraKnownMarketplaces`). La base de la
-  máquina se excluye con `claudeMdExcludes` y los hooks globales ceden
-  ante la copia del proyecto: nada corre dos veces.
+- **Proyecto compartido.** Versionado en su git y autocontenido: quien
+  clona el repositorio tiene todo lo que el proyecto usa.
+  - Lleva copia literal de la base (reglas, skills, hooks y subagentes),
+    sus hooks registrados con `${CLAUDE_PROJECT_DIR}` y sus plugins
+    (`enabledPlugins`, `extraKnownMarketplaces`).
+  - Ni `CLAUDE.md` ni `project/` nombran una ruta de la máquina ni el
+    repositorio central. Eso va en `CLAUDE.local.md`.
+  - `.gitignore` deja pasar todo `.claude/` salvo `settings.local.json`.
+  - La base de la máquina se excluye con `claudeMdExcludes` y los hooks
+    globales ceden ante la copia del proyecto: nada corre dos veces.
   - Una skill de `~/.claude` tapa a la del proyecto con el mismo nombre.
     Son la misma copia; `validate.py` avisa si divergen.
 - **Plugins de uso general** (diseño de interfaz, por ejemplo) van en la

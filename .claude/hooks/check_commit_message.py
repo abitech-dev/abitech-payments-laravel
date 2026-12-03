@@ -1,8 +1,8 @@
-"""Hook PreToolUse (Bash|PowerShell): rechaza con código 2 un `git commit`
-cuyo mensaje incumpla `core/03-git-commits.md`.
+"""Rechaza un mensaje de commit que incumpla `core/03-git-commits.md`.
 
-Corre antes del comando: un mensaje mal formado nunca llega al historial.
-Solo biblioteca estándar, para cualquier proyecto y sistema.
+Hook PreToolUse de Claude Code (Bash|PowerShell): lee el comando por stdin y
+sale con 2. Hook commit-msg de git (`--archivo <ruta>`): sale con 1, sea
+cual sea el agente o la persona. Solo biblioteca estándar.
 """
 
 import json
@@ -123,6 +123,40 @@ def revisar(mensaje: str) -> list[str]:
     return fallos
 
 
+# Git escribe solo estos mensajes; nadie redacta un merge, un revert o un fixup.
+AUTOMATICOS = re.compile(r'^(Merge |Revert "|fixup! |squash! |amend! )')
+TIJERA = "# ------------------------ >8 ------------------------"
+
+
+def mensaje_de_git(texto: str) -> str:
+    """El mensaje sin los comentarios de git ni lo que sigue a la tijera."""
+    lineas = []
+    for linea in texto.splitlines():
+        if linea.startswith(TIJERA):
+            break
+        if not linea.startswith("#"):
+            lineas.append(linea)
+    return "\n".join(lineas).strip()
+
+
+def informar(fallos: list[str]) -> None:
+    sys.stderr.write("El mensaje incumple core/03-git-commits.md:\n")
+    sys.stderr.writelines(f"  · {fallo}\n" for fallo in fallos)
+    sys.stderr.write(f"Formato: <tipo>(<ámbito>): <descripción>, en minúsculas, máx. {MAX_ASUNTO} "
+                     "caracteres, verbo imperativo y sin punto final.\n")
+
+
+def revisar_archivo(ruta: str) -> int:
+    """El hook commit-msg de git; 1 detiene el commit."""
+    mensaje = mensaje_de_git(Path(ruta).read_text(encoding="utf-8"))
+    if not mensaje or AUTOMATICOS.match(mensaje):
+        return 0
+    fallos = revisar(mensaje)
+    if fallos:
+        informar(fallos)
+    return 1 if fallos else 0
+
+
 def cede_a_la_copia_del_proyecto() -> bool:
     """Con la copia en el proyecto (modo compartido) la global no se repite."""
     raiz = Path(os.environ.get("CLAUDE_PROJECT_DIR") or os.getcwd())
@@ -134,6 +168,8 @@ def main() -> int:
     # Claude Code manda UTF-8; en Windows la entrada se leería en cp1252.
     sys.stdin.reconfigure(encoding="utf-8")
     sys.stderr.reconfigure(encoding="utf-8")
+    if sys.argv[1:2] == ["--archivo"] and len(sys.argv) == 3:
+        return revisar_archivo(sys.argv[2])
     if cede_a_la_copia_del_proyecto():
         return 0
     entrada = json.loads(sys.stdin.read() or "{}")
@@ -144,10 +180,7 @@ def main() -> int:
     fallos = [fallo for mensaje in mensajes if mensaje is not None for fallo in revisar(mensaje)]
     if not fallos:
         return 0
-    sys.stderr.write("El mensaje incumple core/03-git-commits.md:\n")
-    sys.stderr.writelines(f"  · {fallo}\n" for fallo in fallos)
-    sys.stderr.write(f"Formato: <tipo>(<ámbito>): <descripción>, en minúsculas, máx. {MAX_ASUNTO} "
-                     "caracteres, verbo imperativo y sin punto final.\n")
+    informar(fallos)
     return 2
 
 

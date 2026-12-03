@@ -20,26 +20,26 @@ procedimiento y sus comprobaciones.
 - [ ] 6. scripts/check_rule_behavior.py <raiz>   (si cambió lo que una regla ordena)
 - [ ] 7. scripts/check_hooks.py <raiz> "<prompt>" <herramienta>   (si cambió un hook)
 - [ ] 8. Cambio grande: subagente `auditing-instructions`
-- [ ] 9. sync.py guardar y commit en el repositorio central
+- [ ] 9. Guardar en el repositorio central y commit (`CLAUDE.local.md`)
 ```
 
-**Proyecto nuevo.** Copiar `_claude/projects/_plantilla/` al proyecto,
-declararlo en `claude-sync.json` con su perfil en `extends` (`profiles/`),
-lo que suma o quita en `mas` y `menos`, sus `practicas` (skill
-`choosing-delivery-strategy`) y sus `muestras`, y `sync.py restaurar
-<proyecto>`. Una tecnología sin regla se escribe en el proyecto; `guardar`
-la deja en `library/tech/` y se mueve a su familia con `git mv`, nunca a
-`~/.claude`.
+**Proyecto nuevo.** Se da de alta en el repositorio central con su
+perfil, lo que suma o quita, sus prácticas (skill
+`choosing-delivery-strategy`) y sus muestras; el procedimiento está en
+el README de ese repositorio. Una tecnología sin regla se escribe en el
+proyecto y al guardar pasa a la biblioteca, nunca a la base global.
+
+**Sincronización.** La ruta del repositorio central y los comandos de
+este proyecto están en su `CLAUDE.local.md`, que no se versiona.
 
 Los scripts se ejecutan, no se leen:
 
 ```bash
-S=~/.claude/skills/configuring-ai-setup/scripts
+S=<carpeta de esta skill>/scripts
 python $S/validate.py . --costo resources/js/Pages/X.vue
 python $S/check_rule_loading.py . resources/js/Pages/X.vue app/Models/Y.php
 python $S/check_rule_behavior.py . --modelo haiku
 python $S/check_hooks.py . "Usa PowerShell para: git commit --dry-run -m 'x'" "PowerShell(git commit:*)"
-python C:/laragon/www/_claude/sync.py validar    # todos los proyectos
 ```
 
 **validate.py** — líneas (reglas y `CLAUDE.md` < 200, `SKILL.md` < 500),
@@ -47,7 +47,9 @@ frontmatter, `paths` sin archivos, referencias rotas, nombres fuera de
 convención, títulos en mayúsculas, frases repetidas entre reglas, copias
 desfasadas o cargadas dos veces, `name`/`description` de skills y forma
 de los hooks. `--costo` dice qué reglas cargan al tocar un archivo,
-cuánto pesan y si pasan el objetivo de `core/08`.
+cuánto pesan y si pasan el objetivo de `core/08`. En el repositorio central,
+`--base global --biblioteca library .` valida la base y la biblioteca sin
+instalarlas, como hace el CI.
 
 **check_rule_loading.py** — sesión real con el hook
 `InstructionsLoaded`: pasa si la regla aparece al tocar su archivo y no
@@ -58,7 +60,7 @@ su copia.
 comprueba la respuesta contra patrones. Casos de la base en
 `scripts/rule-cases.json`, del proyecto en `.claude/rule-cases.json` y de
 la biblioteca junto a cada regla (`<regla>.cases.json`), que suma
-`sync.py probar <proyecto>`. Un caso vale si falla sin su regla. Uno que
+la prueba del repositorio central. Un caso vale si falla sin su regla. Uno que
 falla con ella delata una regla ambigua: se corrige la regla, no el caso.
 
 **check_hooks.py** — sesión real con `--debug hooks`: pasa si el hook
@@ -72,8 +74,8 @@ sesión cita su motivo. Probar cada vía (Bash y PowerShell).
   no esa tecnología.
 - `@import` en `CLAUDE.md` ordena pero no ahorra contexto; los
   comentarios HTML de bloque sí se quitan antes de cargar.
-- `sync.py restaurar` pisa con la versión del repositorio lo editado en
-  el destino sin guardar: `guardar` primero.
+- Restaurar desde el repositorio central pisa lo editado en el destino
+  sin guardar: se guarda primero.
 - Skill con efectos sin `disable-model-invocation: true`: puede lanzarse
   sola.
 - Hook probado solo a mano: en Windows puede no correr nunca dentro de

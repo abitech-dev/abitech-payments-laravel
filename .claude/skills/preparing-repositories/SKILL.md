@@ -1,6 +1,6 @@
 ---
 name: preparing-repositories
-description: Prepara o revisa la presentación de un repositorio según `tech/readme.md` y `tech/repository.md`. Escribe el README con plantilla por tipo (aplicación, API, librería, CLI, configuración), capturas reales o diagramas Mermaid; fija la descripción, los temas y los ajustes de GitHub; agrega LICENSE, CHANGELOG y SECURITY.md según la visibilidad, y lo comprueba con un script. Usar cuando se cree un repositorio, se escriba o rehaga un README, se pida homologar la ficha, la licencia o el changelog, o se prepare una versión.
+description: Prepara o revisa la presentación de un repositorio según `tech/readme.md` y `tech/repository.md`. Escribe el README con plantilla por tipo (aplicación, API, librería, CLI, paquete publicado, configuración), capturas reales o diagramas de diagram-design; fija la descripción, los temas y los ajustes de GitHub; agrega LICENSE, CHANGELOG y SECURITY.md según la visibilidad, y lo comprueba con un script. Usar cuando se cree un repositorio, se escriba o rehaga un README, se pida homologar la ficha, la licencia o el changelog, o se prepare una versión.
 when_to_use: Al crear un repositorio, escribir o revisar su README, licencia, changelog, descripción o temas.
 ---
 
@@ -13,7 +13,7 @@ licencia, versiones). Plantillas: [templates.md](templates.md).
 
 ```
 - [ ] 1. Inventario: visibilidad, ficha actual, archivos de la raíz, manifiestos
-- [ ] 2. Tipo: aplicación, API, librería, CLI o configuración
+- [ ] 2. Tipo: aplicación, API, librería, CLI, paquete publicado o configuración
 - [ ] 3. Hechos: versiones del manifiesto y comandos probados
 - [ ] 4. Vista previa: capturas reales o diagrama
 - [ ] 5. README desde la plantilla del tipo
@@ -34,6 +34,9 @@ ls -a
 de memoria. Cada comando de «Inicio rápido» se corre en una copia limpia
 o en el entorno local del proyecto.
 
+**Logo de un paquete.** Con `scripts/logo_paquete.py`, según «Logo del paquete»
+en [templates.md](templates.md).
+
 **4. Vista previa.**
 
 - Con interfaz: capturas del ambiente `uat` con el navegador, a 1280×800,
@@ -53,7 +56,7 @@ igual en el *About* y en el `description` del manifiesto.
 **7. Comprobar.**
 
 ```bash
-python ~/.claude/skills/preparing-repositories/scripts/check_readme.py README.md
+python <carpeta de esta skill>/scripts/check_readme.py README.md
 ```
 
 - 0 errores. Revisa título, descripción, separadores, relleno, enlaces,

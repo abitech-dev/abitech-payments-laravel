@@ -1,140 +1,143 @@
 ---
 name: writing-novotask-tasks
-description: Redacta tareas para NovoTask (título, prioridad, fecha límite, responsables y una descripción con Objetivo, Contexto y Criterios de aceptación) en español sencillo para jefes y clientes, con hechos concretos y sin jerga técnica ni rasgos de texto generado. Usar cuando se pidan tareas, pendientes, seguimiento o el resumen de un cambio, un error, un pase o una investigación para cargar en NovoTask.
+description: Redacta tareas y subtareas para NovoTask, el ERP interno de Tecnovo, listas para copiar al formulario, en español sencillo para jefes y equipo de Tecnovo, sin jerga técnica. Registra solo el trabajo del personal de Tecnovo, nunca lo que hace el cliente. Usar cuando se pidan tareas, pendientes, seguimiento o el resumen de un cambio, un error, un pase o una investigación para cargar en NovoTask.
 ---
 
 # Redactar tareas para NovoTask
 
-La tarea la leen jefes y clientes que no ven el código. Debe decir qué
-se logra, qué pasó y cómo se comprueba, en el idioma del negocio y en
-frases que se entienden a la primera lectura.
+Lo leen jefes y equipo de Tecnovo; el cliente no entra. El dato que falte
+(proyecto, responsable, fecha, cifra) se pregunta, nunca se inventa.
 
-## 1. Reunir los hechos
+## 1. Qué se registra
 
-Antes de escribir se tienen a mano estos datos. El que falte se pregunta;
-no se inventa ni se rellena.
+1. **Solo trabajo de Tecnovo.** Responsables, colaboradores y pendientes
+   son personal de Tecnovo. Lo que hace el cliente no se registra, ni
+   como tarea ni como pendiente.
+2. **Una tarea por observación** o resultado comprobable: seis
+   observaciones del cliente dan seis tareas.
+3. **Subtareas solo para descomponer** una tarea general en trabajos con
+   resultado propio. No se agrupan observaciones sueltas bajo un padre.
+4. **«Depende de»** cuando una tarea no avanza hasta que otra termine.
+5. **Sin tarea** el trabajo interno que nadie aprueba (ramas, revisión
+   de código, despliegues intermedios).
 
-- [ ] Qué resultado espera el negocio.
-- [ ] Qué pasó o qué se pidió, con un caso real (número de documento,
-      cliente, pantalla).
-- [ ] Cuántos casos afecta y desde cuándo.
-- [ ] Estado hoy, con fecha (corregido, en pruebas, en producción).
-- [ ] Qué falta y quién lo hace.
-- [ ] Responsables, prioridad y fecha límite.
+## 2. Campos
 
-## 2. Decidir cuántas tareas
-
-- Una tarea por resultado comprobable. Si dos partes tienen responsables
-  o fechas distintas, son dos tareas.
-- El trabajo técnico interno (revisión de código, ramas, despliegues
-  intermedios) no lleva tarea propia salvo que alguien deba aprobarlo.
-
-## 3. Llenar los campos
+El proyecto se elige antes de abrir el formulario: va una vez, al inicio
+de la entrega. Los campos van en este orden y el que no tiene dato se
+omite. «Imágenes» no se propone.
 
 | Campo | Regla |
 | --- | --- |
 | Título | verbo en infinitivo y el resultado; hasta 70 caracteres |
-| Prioridad | según la tabla de prioridades |
-| Fecha límite | día en que debe quedar hecha, en formato dd/mm/aaaa |
-| Responsables | nombre y apellido; varios si comparten la tarea |
-| Descripción | la plantilla del paso 4 |
+| Prioridad | según la tabla |
+| Estado | según la tabla |
+| Fecha límite | dd/mm/aaaa; en Completada, el día que llegó a producción |
+| Responsables | nombre y apellido de quien responde |
+| Colaboradores | quien ayudó; de otra área se suma al proyecto |
+| Tarea padre | en la subtarea, el título del padre |
+| Depende de | el título de la tarea que debe terminar antes |
+| Descripción | la plantilla del paso 3 |
 
 | Prioridad | Cuándo |
 | --- | --- |
 | Urgente | detiene la operación o afecta dinero o datos hoy |
-| Alta | afecta a clientes o a la contabilidad esta semana |
+| Alta | afecta al cliente o a la contabilidad esta semana |
 | Media | mejora necesaria sin impacto inmediato |
-| Baja | conveniente, puede esperar |
+| Baja | puede esperar |
 
-## 4. Escribir la descripción
+| Estado | Cuándo |
+| --- | --- |
+| Pendiente | aún no empieza |
+| En progreso | se trabaja, o queda un pendiente de Tecnovo |
+| En revisión | lista, espera aprobación interna (revisión o jefe) |
+| Completada | en producción y sin pendientes de Tecnovo |
+| Cancelada | no se hará; el contexto dice por qué |
+
+## 3. Descripción
 
 ```text
 Objetivo
 Una oración con el resultado para el negocio.
 
 Contexto
-Dos a cuatro oraciones cortas. Qué pasó, un caso real, cuántos casos
-afecta y cómo está hoy, con fecha.
+Dos a cuatro oraciones. Qué pasó, un caso real con su fecha, quién del
+cliente lo reportó y, si son varios, cuántos casos afecta.
 
 Criterios de aceptación
 - Un comportamiento que se comprueba en una pantalla, un reporte o un dato.
-- Otro comportamiento, uno por línea.
-- Pendiente: la acción concreta que falta y quién la hace.
+- Pendiente: la acción que falta y quién de Tecnovo la hace.
 ```
 
-## 5. Estilo
+- El contexto no dice el estado ni cuándo se unió o llegó a producción.
+  Eso va en Estado y Fecha límite.
+- La persona del cliente va con su cargo: «Daniella, administradora de
+  ELISE».
+- «Pendiente» es lo que falta además de los criterios. La tarea sin
+  empezar no lo lleva, porque los criterios ya dicen el trabajo.
+- Hasta unas 150 palabras.
 
-1. Frases cortas, una idea por frase, unidas con punto o con «y».
-2. Dos puntos solo tras «Pendiente». Nunca dentro de una frase.
-3. Sin guiones largos, punto y coma, paréntesis largos, negritas,
-   emojis ni encabezados con «#».
-4. Sin nombres de clases, tablas, comandos, ramas, PR, archivos ni
-   herramientas internas. Se nombra la pantalla, el documento o la
-   persona.
-5. Cifras, montos y fechas exactos. Nada de «varios», «algunos» o
-   «recientemente».
-6. Solo hechos. Sin frases de proceso ni de relleno; lo que falta va en
+## 4. Estilo
+
+1. Una idea por frase, unidas con punto o «y». Dos puntos solo tras
    «Pendiente».
-7. Sin muletillas de texto generado («cabe destacar», «es importante»,
-   «de manera eficiente», «robusto», enumeraciones de tres adjetivos).
+2. Sin guiones largos, punto y coma, negritas, emojis ni «#».
+3. Se nombra la pantalla, el documento o la persona; nunca clases,
+   tablas, comandos, ramas, PR ni archivos.
+4. Cifras y fechas exactas; nada de «varios» o «recientemente».
+5. Sin relleno ni muletillas («cabe destacar», «de manera eficiente»,
+   tres adjetivos seguidos).
 
 | Así no | Así sí |
 | --- | --- |
-| «La factura quedó duplicada: una entró por la importación…» | «La factura quedó duplicada. Una entró por la importación…» |
+| «Quedó duplicada: una entró por la importación» | «Quedó duplicada. Una entró por la importación» |
 | «Se refactorizó el servicio y se agregó una validación» | «Ya no se puede registrar dos veces el mismo documento» |
 | «Funciona correctamente» | «Al repetir el documento, el sistema avisa y no guarda» |
-| «Se hace después de la aprobación de QA» | «Pendiente: aprobación de QA en el ambiente de pruebas» |
-| «Varios clientes tuvieron problemas recientemente» | «14 clientes tuvieron el error entre el 3/11 y el 10/11» |
+| «Pendiente: que el cliente corrija el acta» | nada: lo del cliente no se registra |
+| Completada con un pendiente de Tecnovo | En progreso, o el pendiente en otra tarea |
 
-## 6. Revisar antes de entregar
+## 5. Entrega y revisión
 
-- [ ] El título empieza con verbo y lo entiende alguien ajeno al sistema.
-- [ ] El objetivo cabe en una oración.
-- [ ] El contexto tiene un caso real, una cifra y una fecha.
-- [ ] Cada criterio se puede comprobar con sí o no.
-- [ ] No hay términos técnicos ni dos puntos fuera de «Pendiente».
-- [ ] La descripción no pasa de unas 150 palabras.
+La entrega está hecha para copiar y pegar en el formulario, campo por
+campo. El proyecto al inicio; las tareas en el orden en que se ejecutan y
+la subtarea después de su padre. Cada tarea se presenta así:
 
-## 7. Entregar
+- El título solo, en una línea en negrita, sin «Título:» delante.
+- Debajo, un único bloque de código con la descripción completa
+  (Objetivo, Contexto y Criterios), listo para pegar entero.
+- Los demás campos no se repiten por tarea. Van una sola vez al final,
+  agrupados («todas con responsable X y fecha Y; estado En progreso
+  salvo…»), y solo se detallan en una tarea cuando no se pueden agrupar.
 
-Cada campo en su propia línea, listo para copiar al formulario, y la
-descripción dentro de un bloque de texto. Si son varias tareas, se
-numeran en el orden en que se ejecutan.
+Antes de entregar:
 
-## Ejemplos
+- [ ] Nada del cliente como responsable, colaborador, pendiente o tarea.
+- [ ] Estado, fecha y pendientes concuerdan.
+- [ ] Cada criterio se comprueba con sí o no.
+- [ ] El contexto lleva un caso real y su fecha.
 
-Corrección de un error.
+## Ejemplo
 
 ```text
+Título: Facturar cada pedido una sola vez
+Prioridad: Alta
+Estado: En progreso
+Fecha límite: 20/11/2026
+Responsables: Ana Torres
+Colaboradores: Luis Ramos
+
 Objetivo
 Que cada pedido se facture una sola vez.
 
 Contexto
-El pedido 8452 se facturó dos veces el 12/11 porque el botón de
-facturar respondía lento y la cajera lo presionó de nuevo. Hubo 9 casos
-en noviembre. Está corregido en producción desde el 18/11 y las 9
-facturas repetidas ya se anularon.
+El pedido 8452 se facturó dos veces el 12/11 porque el botón respondía
+lento y la cajera lo presionó de nuevo. Hubo 9 casos en noviembre.
 
 Criterios de aceptación
 - Un pedido facturado ya no muestra el botón de facturar.
 - Si se presiona dos veces seguidas, se emite una sola factura.
-- Pendiente: que contabilidad confirme las 9 notas de crédito.
+- Pendiente: Ana Torres anula las 9 facturas repetidas.
 ```
 
-Funcionalidad nueva.
-
-```text
-Objetivo
-Que el cliente reciba por correo su estado de cuenta cada mes.
-
-Contexto
-Hoy el estado de cuenta se envía a mano y en octubre tomó dos días
-para 320 clientes. El envío automático está listo en el ambiente de
-pruebas desde el 20/11.
-
-Criterios de aceptación
-- El primer día hábil de cada mes cada cliente con saldo recibe su
-  estado de cuenta en PDF.
-- El cliente sin correo aparece en un reporte para enviarlo a mano.
-- Pendiente: que gerencia apruebe el texto del correo.
-```
+Una subtarea suma «Tarea padre: Facturar cada pedido una sola vez» tras
+los colaboradores.

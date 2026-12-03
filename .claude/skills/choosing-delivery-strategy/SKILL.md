@@ -1,14 +1,15 @@
 ---
 name: choosing-delivery-strategy
-description: Elige con el usuario la estrategia de entrega de un proyecto (ramas, ambientes y forma de publicar en producción) con las preguntas de la guía «Ramas y ambientes», la registra como prácticas en claude-sync.json de _claude y en un ADR del proyecto, y dice qué workflows lleva. Usar cuando se cree un proyecto, se monte o rehaga su CI/CD, se pregunte qué ramas o ambientes usar, o un proyecto no tenga prácticas elegidas.
+description: Elige con el usuario la estrategia de entrega de un proyecto (ramas, ambientes y forma de publicar en producción) con las preguntas de la guía «Ramas y ambientes», la registra como prácticas en el repositorio central de configuración y en un ADR del proyecto, y dice qué workflows lleva. Usar cuando se cree un proyecto, se monte o rehaga su CI/CD, se pregunte qué ramas o ambientes usar, o un proyecto no tenga prácticas elegidas.
 when_to_use: Al decidir o cambiar ramas, ambientes, despliegue o publicación de un proyecto.
 ---
 
 # Elegir la estrategia de entrega
 
-Fuente: [Ramas y ambientes](https://abitech.dev/blog/ramas-y-ambientes).
-Las opciones son las reglas de `library/practices/` en
-`C:/laragon/www/_claude`; lo invariable, `tech/continuous-integration`.
+Fuente: [Ramas y ambientes](https://abitech.dev/blog/ramas-y-ambientes). Las
+opciones son las reglas de `library/practices/` del repositorio central,
+cuya ruta está en `CLAUDE.local.md`; lo invariable,
+`tech/continuous-integration`.
 
 ## Flujo
 
@@ -17,7 +18,7 @@ Las opciones son las reglas de `library/practices/` en
 - [ ] 2. Ramas: las cinco preguntas
 - [ ] 3. Ambientes y forma de publicar
 - [ ] 4. Proponer la elección y esperar el visto bueno
-- [ ] 5. Registrar en claude-sync.json, restaurar y validar
+- [ ] 5. Registrar en el repositorio central, restaurar y validar
 - [ ] 6. ADR en el proyecto
 - [ ] 7. Workflows según la tabla
 ```
@@ -62,13 +63,9 @@ En toda estrategia, una sola imagen promovida (forma B).
 **4. Proponer** la tabla con las respuestas, las tres prácticas y qué
 cambia en ramas y workflows. Nada se escribe sin visto bueno.
 
-**5. Registrar.** En `claude-sync.json`, el proyecto lleva
-`"practicas": ["branching/…", "release/…", "environments/…"]`. Luego:
-
-```bash
-python C:/laragon/www/_claude/sync.py restaurar <proyecto>
-python C:/laragon/www/_claude/sync.py validar <proyecto>
-```
+**5. Registrar.** En su declaración del repositorio central, el proyecto lleva
+`"practicas": ["branching/…", "release/…", "environments/…"]`. Luego se
+restaura y se valida con los comandos de `CLAUDE.local.md`.
 
 `validar` rechaza dos prácticas que chocan o una que falta
 (`library/catalog.json`).
