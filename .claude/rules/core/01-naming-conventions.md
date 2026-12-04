@@ -44,5 +44,8 @@ solo, qué hace.
    producto en el nombre: `@abitechdev/openchasqui-core` y
    `@abitechdev/openchasqui` en npm, `abitechdev/antibot-laravel` en
    Composer y `abitechdev-antibot-django` en PyPI, que no tiene scope.
+   En PyPI el principal es `abitechdev-[producto]` y un componente,
+   `abitechdev-[producto]-[componente]`, como `abitechdev-devkit` y
+   `abitechdev-devkit-pack`.
    El de un cliente va bajo `abitechdev`, con su marca al
    inicio del nombre (`abitechdev/[cliente]-[producto]-[framework]`).

@@ -1,13 +1,13 @@
 ---
 name: naming-repositories
-description: Elige o revisa el nombre de un repositorio Git o de un paquete npm, Composer o PyPI según el estándar interno de nomenclatura v1.4 de abitech (empresa, producto y componente con un sufijo del catálogo). Usar cuando se cree un repositorio o un paquete, se proponga un nombre, se renombre uno o se revise si un nombre cumple el estándar.
+description: Elige o revisa el nombre de un repositorio Git o de un paquete npm, Composer o PyPI según el estándar interno de nomenclatura v1.5 de abitech (empresa, producto y componente con un sufijo del catálogo). Usar cuando se cree un repositorio o un paquete, se proponga un nombre, se renombre uno o se revise si un nombre cumple el estándar.
 when_to_use: Al crear, nombrar, renombrar o revisar un repositorio o un paquete npm, Composer o PyPI.
 ---
 
 # Nombrar repositorios y paquetes
 
 Norma corta en `core/01` reglas 5 y 6. Este es el estándar completo
-(versión 1.4, vigente desde el 2026-12-03; alcance Git, GitHub, npm,
+(versión 1.5, vigente desde el 2026-12-03; alcance Git, GitHub, npm,
 Composer y PyPI).
 
 ## Alcance
@@ -101,7 +101,9 @@ nombre. Todos los paquetes quedan bajo la misma marca.
 | npm, paquete principal | `@abitechdev/[producto]` | `@abitechdev/openchasqui` |
 | Composer | `abitechdev/[producto]-[framework]` | `abitechdev/antibot-laravel` |
 | Composer, paquete de un cliente | `abitechdev/[cliente]-[producto]-[framework]` | `abitechdev/arsy-academy-laravel` |
-| PyPI | `abitechdev-[producto]-[framework]`; se importa como `abitech_[producto]` | `abitechdev-antibot-django`, `import abitech_antibot` |
+| PyPI | `abitechdev-[producto]-[componente]` | `abitechdev-devkit-pack` |
+| PyPI, paquete principal | `abitechdev-[producto]`; se importa como `abitech_[producto]` | `abitechdev-devkit`, `import abitech_devkit` |
+| PyPI, librería de un framework | `abitechdev-[producto]-[framework]`; se importa como `abitech_[producto]` | `abitechdev-antibot-django`, `import abitech_antibot` |
 
 ## Ejemplos prácticos
 
