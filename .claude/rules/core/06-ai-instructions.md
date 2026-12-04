@@ -44,6 +44,23 @@ que la IA no deduce del código y cuya ausencia la haría equivocarse.
   skill.
 - Lo que la IA aprende sola va a su memoria automática, no a las reglas.
 
+## `.claude/` o `docs/`
+
+`docs/` es el dueño del conocimiento del sistema y lo lee cualquiera;
+`.claude/` guarda solo lo que el agente necesita para no equivocarse.
+
+| El dato | Va en |
+| --- | --- |
+| Invariante, trampa o decisión que parece un error | regla, en una o dos líneas |
+| Lo que una persona nueva necesita para entender u operar | `docs/`, según `tech/documentation.md` |
+| Las dos cosas | `docs/` lo explica; la regla da la orden y lo enlaza |
+| Lo que se encuentra buscando en el código | ningún sitio |
+
+- Un inventario lista solo lo que se suele reinventar o no se ve
+  buscando.
+- Un cambio de comportamiento actualiza la regla y su documento de
+  `docs/` a la vez.
+
 ## Capas — global o proyecto
 
 | Capa | Global (`~/.claude/`) | Proyecto (`<repo>/.claude/`) |
