@@ -260,7 +260,8 @@ def validar_referencias(raiz: Path, rutas: list[Path]) -> None:
 
 # Lo que solo existe en la máquina de quien configura el proyecto.
 FUERA_DEL_REPOSITORIO = re.compile(
-    r"[A-Za-z]:[/\\][\w.-]|//wsl|~/\.claude|\bsync\.py\b|\bdevkit\.json\b|abitech-devkit-config")
+    r"[A-Za-z]:[/\\][\w.-]|//wsl|~/\.claude|\bsync\.py\b|\bdevkit\.json\b|abitech-devkit-config"
+    r"|\bdevkit (status|pull|apply|check|test|estado|guardar|restaurar|validar|probar)\b")
 
 
 MAX_CARACTERES = 80

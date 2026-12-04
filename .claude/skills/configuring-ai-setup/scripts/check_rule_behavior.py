@@ -10,7 +10,7 @@ de un modelo no es determinista y una sola corrida confunde ruido con regla.
 
 Casos de la base en `rule-cases.json`, junto a este script; del proyecto,
 en `<raiz>/.claude/rule-cases.json`; los de la biblioteca, en `--casos`, que
-arma `sync.py probar`. Gasta una llamada corta por caso.
+arma `devkit test`. Gasta una llamada corta por caso.
 """
 
 import json
