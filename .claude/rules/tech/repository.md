@@ -40,7 +40,7 @@ explícita, versiones con número y un changelog escrito para personas.
 1. **Descripción.** Una frase de 60 a 120 caracteres: qué es y para qué,
    sin repetir el nombre, sin punto final ni emojis, en el idioma del
    proyecto; una frase con verbo, sin dos puntos como conector.
-   - Mal: «Backend de gestión y conexión a servidores SSH.» o «Pilot SSH:
+   - Mal: «Backend de gestión y conexión a servidores SSH.» o «Nodo SSH:
      servidores y accesos».
    - Bien: «API que controla el acceso de cada equipo a sus servidores,
      con terminal en el navegador y auditoría».

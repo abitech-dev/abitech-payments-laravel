@@ -83,6 +83,3 @@ regla 6): las respuestas, la elección y sus consecuencias.
 | `production-branch` | `ci.yml`, imagen en push a `develop`, `deploy-prod.yml` en push a `main` |
 | `environment-branches` | `ci.yml` y un `deploy-<ambiente>.yml` por rama |
 | `git-flow` | `ci.yml`, `deploy-dev.yml` en `develop`, `deploy-uat.yml` en `release/*`, `deploy-prod.yml` en `main` |
-
-Referencia completa de `trunk-based` + `release/tag`: los workflows y
-`docs/decisiones/0001-ramas-y-despliegue.md` de `pilot-ssh-api`.
