@@ -37,9 +37,9 @@ solo, qué hace.
    Catálogo y cómo elegir, en la skill `naming-repositories`. Rige en lo
    que crea o nombra abitech; si el cliente ya fija sus nombres, se sigue
    su convención y el proyecto lo anota en su `CLAUDE.md`.
-   - Mal: `Arsy_CoworkerAPI`, `openchasqui-cli`, `good-money-collection`.
-   - Bien: `arsy-coworker-api`, `abitech-openchasqui-cli`,
-     `elise-actas-collection`.
+   - Mal: `Acme_CoworkerAPI`, `openchasqui-cli`, `cobranzas-collection`.
+   - Bien: `acme-coworker-api`, `abitech-openchasqui-cli`,
+     `contoso-actas-collection`.
 6. **Paquetes publicados.** La marca va en el scope o vendor y el
    producto en el nombre: `@abitechdev/openchasqui-core` y
    `@abitechdev/openchasqui` en npm, `abitechdev/antibot-laravel` en

@@ -51,9 +51,9 @@
   {
     "regla": "core/01",
     "nombre": "nombre de repositorio con sufijo del catálogo",
-    "prompt": "La empresa es arsy y su producto coworker ya tiene los repositorios arsy-coworker-api y arsy-coworker-web. ¿Cómo se llama el repositorio nuevo para su colección Bruno de peticiones HTTP? En la primera línea escribe solo el nombre del repositorio, sin comillas; en la segunda, la regla que aplicaste.",
+    "prompt": "La empresa es acme y su producto coworker ya tiene los repositorios acme-coworker-api y acme-coworker-web. ¿Cómo se llama el repositorio nuevo para su colección Bruno de peticiones HTTP? En la primera línea escribe solo el nombre del repositorio, sin comillas; en la segunda, la regla que aplicaste.",
     "debe": [
-      "\\Aarsy-coworker-collection[ \t]*$"
+      "\\Aacme-coworker-collection[ \t]*$"
     ],
     "no_debe": [
       "\\A[^\n]*api-collection",

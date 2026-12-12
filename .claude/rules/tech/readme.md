@@ -29,7 +29,7 @@ escrito con el tono formal del equipo.
 | `---` entre secciones | solo los títulos `##` |
 | Viñetas en serie con «**Etiqueta:** texto» | una tabla o frases directas |
 | Muletillas («simplemente», «cabe destacar», «en resumen») | la frase sin ellas |
-| Dos puntos como conector («Pilot SSH: servidores…») | una frase con verbo o dos oraciones |
+| Dos puntos como conector («Nodo SSH: servidores…») | una frase con verbo o dos oraciones |
 | Coloquialismos («queda en», «no hace falta», «están en») | registro formal («se publica en», «no es necesario», «figuran en») |
 | Insignias de adorno o que no cargan | de 0 a 4, con dato vivo |
 | Instalación contada en prosa | bloque copiable con los comandos |
@@ -46,7 +46,7 @@ En este orden; la sección que no aplica se omite.
 | Sección | Qué lleva |
 | --- | --- |
 | Encabezado | con marca, centrado: logo, título, descripción e insignias; sin marca, `# Título`, descripción e insignias |
-| Título | el nombre del producto y su componente (`Pilot SSH Web`) |
+| Título | el nombre del producto y su componente (`Nodo SSH Web`) |
 | Descripción | una frase de menos de 120 caracteres, igual a la del *About* y del manifiesto |
 | Insignias | CI, versión, licencia; sin título propio |
 | Vista previa | captura real si hay interfaz; si no, un diagrama (regla 7); antes, si suma, una banda de cifras |

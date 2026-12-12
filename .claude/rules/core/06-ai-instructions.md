@@ -10,6 +10,7 @@ paths:
   - "global/hooks/**"
   - "agents/**"
   - "devkit.json"
+  - "devkit.toml"
 ---
 
 # 06. Configuración de los agentes de IA (instrucciones, skills, hooks)

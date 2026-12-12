@@ -38,13 +38,13 @@ orden.
 
 | Segmento | Qué es | Ejemplos |
 | --- | --- | --- |
-| Empresa | la marca o el cliente dueño del sistema | `abitech`, `arsy`, `elise` |
+| Empresa | la marca o el cliente dueño del sistema | `abitech`, `acme`, `contoso` |
 | Producto | el sistema o la herramienta, en una o dos palabras | `coworker`, `academy`, `openchasqui` |
 | Componente | la pieza que contiene, con un solo sufijo del catálogo, al final | `-api`, `-web`, `-cli` |
 
-- Mal: `Arsy_CoworkerAPI`, `openchasqui-cli`, `good-money-collection`.
-- Bien: `arsy-coworker-api`, `abitech-openchasqui-cli`,
-  `elise-actas-collection`.
+- Mal: `Acme_CoworkerAPI`, `openchasqui-cli`, `cobranzas-collection`.
+- Bien: `acme-coworker-api`, `abitech-openchasqui-cli`,
+  `contoso-actas-collection`.
 
 ## Reglas de escritura
 
@@ -100,7 +100,7 @@ nombre. Todos los paquetes quedan bajo la misma marca.
 | npm | `@abitechdev/[producto]-[componente]` | `@abitechdev/openchasqui-core` |
 | npm, paquete principal | `@abitechdev/[producto]` | `@abitechdev/openchasqui` |
 | Composer | `abitechdev/[producto]-[framework]` | `abitechdev/antibot-laravel` |
-| Composer, paquete de un cliente | `abitechdev/[cliente]-[producto]-[framework]` | `abitechdev/arsy-academy-laravel` |
+| Composer, paquete de un cliente | `abitechdev/[cliente]-[producto]-[framework]` | `abitechdev/acme-academy-laravel` |
 | PyPI | `abitechdev-[producto]-[componente]` | `abitechdev-devkit-pack` |
 | PyPI, paquete principal | `abitechdev-[producto]`; se importa como `abitech_[producto]` | `abitechdev-devkit`, `import abitech_devkit` |
 | PyPI, librería de un framework | `abitechdev-[producto]-[framework]`; se importa como `abitech_[producto]` | `abitechdev-antibot-django`, `import abitech_antibot` |
@@ -109,8 +109,8 @@ nombre. Todos los paquetes quedan bajo la misma marca.
 
 | Caso | Repositorios |
 | --- | --- |
-| Producto separado | `arsy-coworker-api`, `arsy-coworker-web`, `arsy-coworker-panel`, `arsy-coworker-collection` |
-| Monolito | `arsy-academy-app`, `arsy-academy-collection`, `elise-actas-collection` |
+| Producto separado | `acme-coworker-api`, `acme-coworker-web`, `acme-coworker-panel`, `acme-coworker-collection` |
+| Monolito | `acme-academy-app`, `acme-academy-collection`, `contoso-actas-collection` |
 | Herramienta | `abitech-openchasqui-cli`, que publica `@abitechdev/openchasqui` |
 | Configuración | `abitech-devkit-config`, con reglas, agentes y editor del equipo |
 | Librería de framework | `abitech-antibot-laravel`, que publica `abitechdev/antibot-laravel`; `abitech-antibot-django`, que publica `abitechdev-antibot-django` |
