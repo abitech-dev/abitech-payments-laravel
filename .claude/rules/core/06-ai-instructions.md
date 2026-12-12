@@ -89,8 +89,8 @@ que la IA no deduce del código y cuya ausencia la haría equivocarse.
   versiona.
 - **Una fuente, un adaptador por agente.** Reglas, skills y proyectos se
   escriben una vez; cada agente los recibe en su formato. Claude Code
-  los lee de `~/.claude`, `CLAUDE.md` y `.claude/`, y Codex de
-  `AGENTS.md` y `.agents/`. Lo que solo entiende una herramienta (ajustes, subagentes)
+  los lee de `~/.claude`, `CLAUDE.md` y `.claude/`, y Codex, Cursor o
+  Copilot de `AGENTS.md` y `.agents/`. Lo que solo entiende una herramienta (ajustes, subagentes)
   vive en `agents/<agente>/`.
 - **Lo obligatorio, en git.** Un hook de agente avisa solo a ese agente.
   La norma de commits la hace cumplir el hook `commit-msg` del
