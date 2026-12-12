@@ -126,7 +126,9 @@ jobs:
           restore-keys: composer-${{ matrix.php }}-${{ matrix.laravel }}-
 
       - name: Instalar la combinación
+        # Pint pide PHP 8.3; el lint corre aparte y no entra en la matriz.
         run: |
+          composer remove --dev --no-update --no-interaction laravel/pint
           composer require --dev --no-update --no-interaction \
             "laravel/framework:${{ matrix.laravel }}" \
             "orchestra/testbench:${{ matrix.testbench }}"
