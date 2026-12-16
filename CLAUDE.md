@@ -88,7 +88,7 @@ se versiona.
 - `rules/core/`,
   `rules/tech/{testing,documentation,continuous-integration}.md`, `agents/`,
   `hooks/*.py` y las skills son copia de la base global. No se editan aquí;
-  el cambio va a la base y llega al restaurar el proyecto.
+  el cambio va a la base y llega con `devkit apply`.
 - Las demás de `rules/tech/` vienen de la biblioteca `stacks/`;
   `tech/laravel-package.md` es idéntica en `abitech-sso-laravel`. Se editan
   aquí y vuelven a la biblioteca al guardar el proyecto.

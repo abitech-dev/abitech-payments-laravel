@@ -49,6 +49,13 @@ CODIGO = re.compile(
 # El conector de «Etiqueta y explicación». La hora y la URL no dejan espacio.
 DOS_PUNTOS = re.compile(r"[^\s:]:(\s|$)")
 TIPO_ANOTADO = re.compile(r"^@(return|param|var|property|phpstan|psalm|template|method|type|typedef)\b")
+# Las directivas las leen herramientas y tienen su propia sintaxis.
+DIRECTIVA = re.compile(
+    r"^(-\*-|coding[:=]|type:|noqa|pragma|pylint:|mypy:|ruff:|fmt:|isort:|nosec|"
+    r"yaml-language-server:|eslint|prettier-ignore|stylelint|@ts-|istanbul|c8 |phpcs|phpstan-|psalm-)",
+    re.I,
+)
+TODO_CON_REFERENCIA = re.compile(r"^TODO\([^)]+\):")
 VACIAS = {"el", "la", "los", "las", "un", "una", "de", "del", "al", "a", "en", "y", "o", "que", "se", "su",
           "sus", "con", "por", "para", "lo", "es", "the", "and", "of", "to"}
 
@@ -56,7 +63,7 @@ VACIAS = {"el", "la", "los", "las", "un", "una", "de", "del", "al", "a", "en", "
 def marcas_de(extension: str, nombre: str) -> list[str]:
     marcas = []
     if extension in ESTILO_C:
-        marcas += ["//", "/*", "*"]
+        marcas += ["//", "/*"]
     if extension in ESTILO_ALMOHADILLA or extension == ".php":
         marcas.append("#")
     if extension in ESTILO_GUIONES:
@@ -87,7 +94,7 @@ def texto_de_comentario(linea: str, marcas: list[str]) -> str | None:
 def lineas_anadidas(archivo: Path, total: int) -> list[int]:
     """Líneas añadidas respecto a HEAD; un archivo fuera de git va entero."""
     diff = subprocess.run(["git", "diff", "HEAD", "-U0", "--", str(archivo)], cwd=archivo.parent,
-                          capture_output=True, text=True, encoding="utf-8", errors="ignore")
+                          capture_output=True, text=True, encoding="utf-8", errors="ignore", check=False)
     if diff.returncode != 0:
         return list(range(1, total + 1))
     anadidas, cursor = [], 0
@@ -102,7 +109,7 @@ def lineas_anadidas(archivo: Path, total: int) -> list[int]:
         return anadidas
     # Git no distingue en su salida un archivo sin cambios de uno sin seguir.
     seguido = subprocess.run(["git", "ls-files", "--error-unmatch", "--", str(archivo)], cwd=archivo.parent,
-                             capture_output=True, text=True)
+                             capture_output=True, text=True, check=False)
     return [] if seguido.returncode == 0 else list(range(1, total + 1))
 
 
@@ -111,8 +118,8 @@ def frases_del_proyecto() -> list[str]:
     archivo = raiz / ".claude" / "hooks" / "comment-phrases.txt"
     if not archivo.exists():
         return []
-    lineas = [l.strip() for l in archivo.read_text(encoding="utf-8").splitlines()]
-    return [l for l in lineas if l and not l.startswith("#")]
+    lineas = [linea.strip() for linea in archivo.read_text(encoding="utf-8").splitlines()]
+    return [linea for linea in lineas if linea and not linea.startswith("#")]
 
 
 def raices(texto: str) -> set[str]:
@@ -129,14 +136,31 @@ def repite_el_codigo(texto: str, siguiente: str, marcas: list[str]) -> bool:
     return len(palabras) >= 2 and palabras <= raices(nombres)
 
 
+def lineas_en_bloque(lineas: list[str]) -> set[int]:
+    """Líneas dentro de un `/* */`, donde `*` abre la línea del comentario.
+    Fuera de él, `*` es el selector universal de CSS o una multiplicación."""
+    dentro, abierto = set(), False
+    for n, linea in enumerate(lineas, start=1):
+        limpia = linea.strip()
+        if abierto:
+            dentro.add(n)
+            abierto = "*/" not in limpia
+        elif limpia.startswith("/*") and "*/" not in limpia:
+            abierto = True
+    return dentro
+
+
 def motivo_de_linea(linea: str, texto: str, siguiente: str, marcas: list[str], frases: list[str]) -> str | None:
+    if DIRECTIVA.match(texto):
+        return None
     if re.search(r"[=\-─_~*+#]{4,}", texto):
         return "separador decorativo"
     if not TIPO_ANOTADO.match(texto) and len(linea.strip()) > MAX_LARGO:
         return f"comentario de más de {MAX_LARGO} caracteres sin contar la sangría"
     # Lo citado entre comillas invertidas es código, no prosa del comentario.
     prosa = re.sub(r"`[^`]*`", "", texto)
-    if not TIPO_ANOTADO.match(texto) and DOS_PUNTOS.search(re.sub(r"`[^`]*`|\w+://\S+", "x", texto)):
+    sin_citas = re.sub(r"`[^`]*`|\w+://\S+", "x", TODO_CON_REFERENCIA.sub("TODO", texto))
+    if not TIPO_ANOTADO.match(texto) and DOS_PUNTOS.search(sin_citas):
         return "usa «:» como conector; escriba una oración completa"
     for patron in HISTORIAL:
         giro = re.search(patron, prosa, re.I)
@@ -150,7 +174,7 @@ def motivo_de_linea(linea: str, texto: str, siguiente: str, marcas: list[str], f
     if es_de_linea and CODIGO.match(texto):
         return "código comentado; bórrelo, queda en git"
     for palabra in MULETILLAS:
-        if palabra in texto.lower():
+        if re.search(rf"\b{re.escape(palabra)}\b", texto.lower()):
             return f"muletilla «{palabra}»"
     for frase in frases:
         if frase.lower() in texto.lower():
@@ -220,6 +244,26 @@ def tipos_repetidos(lineas: list[str], nuevas: set[int]) -> list[tuple[int, str]
     return avisos
 
 
+def avisos_de(archivo: Path, nuevas: set[int], frases: list[str]) -> list[tuple[int, str]]:
+    """Avisos de las líneas nuevas del archivo, con su número."""
+    marcas = marcas_de(archivo.suffix.lower(), archivo.name.lower())
+    lineas = archivo.read_text(encoding="utf-8", errors="ignore").splitlines()
+    en_bloque, avisos = lineas_en_bloque(lineas), []
+    for n in sorted(nuevas):
+        linea = lineas[n - 1] if n <= len(lineas) else ""
+        texto = texto_de_comentario(linea, [*marcas, "*"] if n in en_bloque else marcas)
+        if texto is None:
+            continue
+        siguiente = lineas[n] if n < len(lineas) else ""
+        motivo = motivo_de_linea(linea, texto, siguiente, marcas, frases)
+        if motivo:
+            avisos.append((n, motivo))
+    avisos += buscar_bloques(lineas, nuevas, marcas)
+    if archivo.suffix.lower() == ".php":
+        avisos += tipos_repetidos(lineas, nuevas)
+    return avisos
+
+
 def cede_a_la_copia_del_proyecto() -> bool:
     """Con la copia en el proyecto (modo compartido) la global no se repite."""
     raiz = Path(os.environ.get("CLAUDE_PROJECT_DIR") or os.getcwd())
@@ -238,27 +282,11 @@ def main() -> int:
     archivo = Path(ruta) if isinstance(ruta, str) and ruta else None
     if archivo is None or not archivo.is_file() or AJENOS.search(str(archivo)):
         return 0
-    marcas = marcas_de(archivo.suffix.lower(), archivo.name.lower())
-    if not marcas:
+    if not marcas_de(archivo.suffix.lower(), archivo.name.lower()):
         return 0
-    lineas = archivo.read_text(encoding="utf-8", errors="ignore").splitlines()
-    nuevas = set(lineas_anadidas(archivo, len(lineas)))
-    if not nuevas:
-        return 0
-
-    frases, avisos = frases_del_proyecto(), []
-    for n in sorted(nuevas):
-        linea = lineas[n - 1] if n <= len(lineas) else ""
-        texto = texto_de_comentario(linea, marcas)
-        if texto is None:
-            continue
-        siguiente = lineas[n] if n < len(lineas) else ""
-        motivo = motivo_de_linea(linea, texto, siguiente, marcas, frases)
-        if motivo:
-            avisos.append((n, motivo))
-    avisos += buscar_bloques(lineas, nuevas, marcas)
-    if archivo.suffix.lower() == ".php":
-        avisos += tipos_repetidos(lineas, nuevas)
+    total = len(archivo.read_text(encoding="utf-8", errors="ignore").splitlines())
+    nuevas = set(lineas_anadidas(archivo, total))
+    avisos = avisos_de(archivo, nuevas, frases_del_proyecto()) if nuevas else []
     if not avisos:
         return 0
 

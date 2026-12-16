@@ -35,7 +35,7 @@ def casos(raiz: Path, extra: list[Path] = ()) -> list[dict]:
 def responder(raiz: Path, prompt: str, modelo: str) -> str:
     salida = subprocess.run(
         ["claude", "-p", prompt, "--model", modelo, "--allowedTools", "Read", "--max-turns", "8"],
-        cwd=raiz, capture_output=True, text=True, encoding="utf-8", timeout=TIEMPO_MAXIMO,
+        cwd=raiz, capture_output=True, text=True, encoding="utf-8", timeout=TIEMPO_MAXIMO, check=False,
     )
     return salida.stdout.strip()
 

@@ -114,7 +114,7 @@ def diagrama(salida, titulo, desc, caja, nodos, flechas, etiquetas, leyenda=None
         ruta_html = os.path.join(salida, "docs", "diagramas", f"{slug}.html")
         for script, args in (("self_check.py", ["--offline", ruta_html]), ("verify_geometry.py", [ruta_html]),
                              ("export_svg.py", [ruta_html, ruta_html[:-5] + ".svg", "--system-fonts"])):
-            r = subprocess.run(["python", os.path.join(DD, "scripts", script), *args], capture_output=True, text=True)
+            r = subprocess.run(["python", os.path.join(DD, "scripts", script), *args], capture_output=True, text=True, check=False)
             ultima = (r.stdout.strip().splitlines() or [""])[-1]
             print(f"{slug} {script}: {ultima[-70:]}")
 
@@ -126,7 +126,7 @@ def iconos(salida, mapa):
         base = patron.search(fuente).group(1)
         base = base.replace('aria-hidden="true" ', "").replace('width="24" height="24"', 'width="32" height="32"')
         base = base.replace('xmlns="http://www.w3.org/2000/svg" ', "").replace("<svg ", '<svg xmlns="http://www.w3.org/2000/svg" ', 1)
-        base = re.sub(r"(<svg[^>]*>)", lambda m: m.group(1) + "<title>" + nombre + "</title>", base, count=1)
+        base = re.sub(r"(<svg[^>]*>)", lambda m, nombre=nombre: m.group(1) + "<title>" + nombre + "</title>", base, count=1)
         for sufijo, color in (("", "#1c6ccc"), ("-dark", "#5aa9f2")):
             escribir(salida, os.path.join("docs", "iconos", f"{nombre}{sufijo}.svg"),
                      base.replace('stroke="currentColor"', f'stroke="{color}"') + "\n")

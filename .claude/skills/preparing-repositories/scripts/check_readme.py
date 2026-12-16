@@ -65,12 +65,12 @@ def prosa(linea: str) -> str:
 
 
 def revisar_encabezado(lineas: list[str], texto: list[tuple[int, str]]) -> list[str]:
-    titulos = [n for n, l in texto if TITULO.search(l)]
-    primera_seccion = next((n for n, l in texto if l.startswith("## ")), len(lineas) + 1)
+    titulos = [n for n, linea in texto if TITULO.search(linea)]
+    primera_seccion = next((n for n, linea in texto if linea.startswith("## ")), len(lineas) + 1)
     if len(titulos) != 1 or titulos[0] > primera_seccion:
         return ["debe haber un solo título (`# Título` o `<h1>`) y ir antes de las secciones"]
     bloque = "\n".join(lineas[titulos[0]:primera_seccion - 1])
-    parrafos = [" ".join(prosa(l).strip() for l in p.splitlines() if prosa(l).strip())
+    parrafos = [" ".join(prosa(linea).strip() for linea in p.splitlines() if prosa(linea).strip())
                 for p in re.split(r"\n\s*\n|</p>", bloque)]
     descripcion = next((p for p in parrafos if p), "")
     errores = []
@@ -90,7 +90,7 @@ def revisar(readme: Path) -> list[str]:
     for numero, linea in texto:
         if re.match(r"^#{1,6} ", linea) and EMOJI.search(linea):
             errores.append(f"línea {numero}: emoji en un título")
-    secundarios = [l[3:].strip() for _, l in texto if l.startswith("## ")]
+    secundarios = [linea[3:].strip() for _, linea in texto if linea.startswith("## ")]
     if secundarios and secundarios[-1] not in ("Licencia", "License"):
         errores.append("la última sección `##` debe ser «Licencia»")
 
