@@ -36,7 +36,7 @@ def configurado(raiz: Path, patrones: list[str], clave_package: str | None = Non
 
 def ejecutar(comando: list[str], raiz: Path) -> subprocess.CompletedProcess:
     return subprocess.run(comando, cwd=raiz, capture_output=True, text=True, encoding="utf-8",
-                          errors="ignore", timeout=TIEMPO)
+                          errors="ignore", timeout=TIEMPO, check=False)
 
 
 def php(raiz: Path, archivo: Path) -> str | None:

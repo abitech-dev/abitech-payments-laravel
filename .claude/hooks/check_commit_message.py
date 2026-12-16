@@ -20,9 +20,11 @@ TIPOS = ["feat", "fix", "docs", "style", "refactor", "perf", "test", "build", "c
 NO_IMPERATIVO = ("ado", "ido", "ando", "endo")
 
 # Los pies de Conventional Commits y de git, como «Refs #12», sí los llevan.
-PIE = re.compile(r"^\s*(BREAKING[ -]CHANGE|Refs|Closes|Fixes|See-also|Reviewed-by|Acked-by):\s", re.I)
+PIE = re.compile(r"^\s*(BREAKING[ -]CHANGE|Refs|Closes|Fixes|See-also|Reviewed-by|Acked-by|Signed-off-by):\s", re.I)
 
-COMMIT = re.compile(r"(^|[;&|]\s*)git\s+(-\S+\s+)*commit\b")
+# Las opciones de git antes del verbo, con su valor si lo llevan (`-C ruta`).
+OPCIONES_DE_GIT = r"""(?:(?:-C|-c|--git-dir|--work-tree)\s+(?:"[^"]*"|'[^']*'|\S+)\s+|-\S+\s+)*"""
+COMMIT = re.compile(rf"(^|[;&|{{(]\s*)git\s+{OPCIONES_DE_GIT}commit\b", re.M)
 OPCION_DE_MENSAJE = re.compile(r"(?<!\S)(-m|--message=|-F|--file=)")
 # Se prueban desde la opción de mensaje, así no cuenta un heredoc ajeno
 # al commit, como un script en el mismo comando.
@@ -42,7 +44,7 @@ def tramos_de_commit(comando: str) -> list[str]:
     dos commits no presta el mensaje del segundo al primero."""
     cortes = list(COMMIT.finditer(comando))
     finales = [m.start() for m in cortes[1:]] + [len(comando)]
-    return [comando[m.end():fin] for m, fin in zip(cortes, finales)]
+    return [comando[m.end():fin] for m, fin in zip(cortes, finales, strict=False)]
 
 
 def extraer_mensaje(tramo: str) -> str | None:
@@ -66,7 +68,7 @@ def extraer_mensaje(tramo: str) -> str | None:
 
 
 def revisar_asunto(asunto: str) -> list[str]:
-    partes = re.match(r"^([a-z]+)\(([^)]+)\):\s(.+)$", asunto)
+    partes = re.match(r"^([a-z]+)\(([^)]+)\)!?:\s(.+)$", asunto)
     if not partes:
         return ["el asunto no sigue «tipo(ámbito): descripción»"]
     tipo, ambito, descripcion = partes.groups()

@@ -37,14 +37,14 @@ def main() -> int:
         ["claude", "-p", prompt, "--model", "haiku", "--allowedTools", *herramientas,
          "--max-turns", "4", "--debug", "hooks"],
         cwd=raiz, stdin=subprocess.DEVNULL, capture_output=True, text=True, encoding="utf-8",
-        timeout=TIEMPO_MAXIMO,
+        timeout=TIEMPO_MAXIMO, check=False,
     )
     registros = [r for r in DEPURACION.glob("*.txt") if r.stat().st_mtime >= inicio]
     if not registros:
         print("Sin registro de depuración: ¿está `claude` en el PATH?")
         return 1
     lineas = registros[-1].read_text(encoding="utf-8", errors="ignore").splitlines()
-    eventos = [l for l in lineas if LINEA_DE_HOOK.search(l)]
+    eventos = [linea for linea in lineas if LINEA_DE_HOOK.search(linea)]
     print("\n".join(eventos) or "Ningún hook corrió.")
     print("\nRespuesta de la sesión:\n" + resultado.stdout.strip()[-600:])
     return 0

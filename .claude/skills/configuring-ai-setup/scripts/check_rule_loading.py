@@ -42,7 +42,7 @@ def probar(raiz: Path, ruta: str, carpeta: Path) -> list[dict]:
     subprocess.run(
         ["claude", "-p", PROMPT.format(ruta=ruta), "--model", "haiku", "--settings", str(ajustes),
          "--allowedTools", "Read", "--max-turns", "8"],
-        cwd=raiz, env=entorno, capture_output=True, text=True, encoding="utf-8", timeout=TIEMPO_MAXIMO,
+        cwd=raiz, env=entorno, capture_output=True, text=True, encoding="utf-8", timeout=TIEMPO_MAXIMO, check=False,
     )
     return [json.loads(evento.read_text(encoding="utf-8")) for evento in registro.glob("*.json")]
 
