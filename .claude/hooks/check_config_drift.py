@@ -14,7 +14,7 @@ import sys
 
 # Segundos; un proyecto local responde en uno o dos.
 ESPERA = 10
-RESUMEN = re.compile(r"^(?P<proyecto>\S+)(?: \(\w+\))?: (?P<total>\d+) diferencias$")
+RESUMEN = re.compile(r"^(?P<proyecto>\S+)(?: \([\w-]+\))?: (?P<total>\d+) diferencias$")
 
 
 def resumen(salida: str) -> tuple[str, str] | None:
