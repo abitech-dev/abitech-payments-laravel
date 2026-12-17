@@ -9,7 +9,6 @@ paths:
   - "global/skills/**"
   - "global/hooks/**"
   - "agents/**"
-  - "devkit.json"
   - "devkit.toml"
 ---
 
