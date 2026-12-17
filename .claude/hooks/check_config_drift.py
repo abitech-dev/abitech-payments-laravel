@@ -1,8 +1,8 @@
 """Avisa al abrir sesión si el proyecto difiere de su configuración guardada.
 
 Hook SessionStart de Claude Code: corre `devkit status .` en la carpeta de
-la sesión. Calla sin `devkit`, fuera de un proyecto registrado o si falla,
-para no frenar el inicio. Solo biblioteca estándar.
+la sesión y sugiere dar de alta un repositorio que no figura. Calla sin
+`devkit` o si falla, para no frenar el inicio. Solo biblioteca estándar.
 """
 
 import json
@@ -15,6 +15,9 @@ import sys
 # Segundos; un proyecto local responde en uno o dos.
 ESPERA = 10
 RESUMEN = re.compile(r"^(?P<proyecto>\S+)(?: \([\w-]+\))?: (?P<total>\d+) diferencias$")
+SIN_DESTINO = "Ningún proyecto tiene su destino en"
+SUGERENCIA = ("devkit: este repositorio aún no tiene reglas guardadas. Para darlo de alta, "
+              "pida al agente «agrega este proyecto a devkit» o corra `devkit detect`.")
 
 
 def resumen(salida: str) -> tuple[str, str] | None:
@@ -35,6 +38,8 @@ def aviso(carpeta: str) -> str | None:
                                 encoding="utf-8", errors="replace", timeout=ESPERA, check=False)
     except (OSError, subprocess.TimeoutExpired):
         return None
+    if estado.returncode == 2 and estado.stderr.startswith(SIN_DESTINO):
+        return SUGERENCIA if os.path.isdir(os.path.join(carpeta, ".git")) else None
     encontrado = resumen(estado.stdout) if estado.returncode == 1 else None
     if not encontrado:
         return None
