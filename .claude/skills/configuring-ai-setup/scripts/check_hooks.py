@@ -1,15 +1,10 @@
-"""Prueba de hooks dentro de Claude Code: abre una sesión sin interfaz con
-`--debug hooks`, le pide la acción que el hook debe vigilar y muestra qué
-hooks corrieron y con qué código de salida.
+"""Pide a una sesión de Claude Code con `--debug hooks` la acción que vigila un
+hook y muestra qué hooks corrieron y con qué código de salida.
 
-Uso:
     python check_hooks.py [raiz] "PROMPT" HERRAMIENTA [HERRAMIENTA ...]
+    python check_hooks.py . "Corre git commit --dry-run -m 'x'" "Bash(git commit:*)"
 
-Ejemplo:
-    python check_hooks.py . "Usa PowerShell para: git commit --dry-run -m 'x'" "PowerShell(git commit:*)"
-
-Pasa si cada hook esperado aparece con `status code 2` (bloqueó y la IA
-recibió el motivo) o sin error (dejó pasar). Requiere `claude` en el PATH.
+Pasa si cada hook esperado sale con `status code 2` o sin error.
 """
 
 import re

@@ -1,4 +1,4 @@
-"""Genera el diagrama, los íconos y los README de un paquete con la plantilla común.
+"""Genera el diagrama, los íconos y los README de un paquete según la plantilla.
 
 Se importa desde un script de configuración, como ejemplo_paquete.py.
 """

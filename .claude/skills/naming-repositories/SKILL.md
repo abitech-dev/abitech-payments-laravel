@@ -6,7 +6,7 @@ when_to_use: Al crear, nombrar, renombrar o revisar un repositorio o un paquete 
 
 # Nombrar repositorios y paquetes
 
-Norma corta en `core/01` reglas 5 y 6. Este es el estándar completo
+Norma corta en `core/09`. Este es el estándar completo
 (versión 1.5, vigente desde el 2026-12-03; alcance Git, GitHub, npm,
 Composer y PyPI).
 
@@ -67,7 +67,7 @@ orden.
 | La configuración de herramientas del equipo (agentes, editor) | `-config` |
 
 Si ningún sufijo describe el repositorio, se propone uno nuevo y se agrega
-al catálogo (esta skill y `core/01`) antes de crearlo.
+al catálogo (esta skill y `core/09`) antes de crearlo.
 
 ## Catálogo de sufijos
 

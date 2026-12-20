@@ -1,10 +1,7 @@
-"""Hook PostToolUse (Edit|Write): revisa los comentarios añadidos contra
-`core/02-comment-standards.md` y bloquea con código 2 si alguno incumple.
+"""Hook PostToolUse que revisa los comentarios nuevos contra `core/02`.
 
-Vale para cualquier lenguaje con comentarios `//`, `/* */`, `#`, `--`,
-`<!-- -->` o `{{-- --}}`. Solo mira líneas nuevas: el archivo entero
-sacaría deuda ajena. Frases propias del proyecto, una por línea, en
-`.claude/hooks/comment-phrases.txt`.
+Solo mira las líneas nuevas, porque el archivo entero sacaría deuda ajena.
+Las frases propias del proyecto van en `.claude/hooks/comment-phrases.txt`.
 """
 
 import json
@@ -46,7 +43,7 @@ CODIGO = re.compile(
     r"echo|print|new|await|use|package|public|private|protected)\b.*[;{(:]\s*$|"
     r"[\w$.\->]+\(.*\)\s*;?\s*$|[{}]\s*$)"
 )
-# El conector de «Etiqueta y explicación». La hora y la URL no dejan espacio.
+# El «:» conector lleva espacio detrás; el de la hora y el de la URL, no.
 DOS_PUNTOS = re.compile(r"[^\s:]:(\s|$)")
 TIPO_ANOTADO = re.compile(r"^@(return|param|var|property|phpstan|psalm|template|method|type|typedef)\b")
 # Las directivas las leen herramientas y tienen su propia sintaxis.
@@ -219,7 +216,7 @@ def buscar_bloques(lineas: list[str], nuevas: set[int], marcas: list[str]) -> li
 
 
 def tipos_repetidos(lineas: list[str], nuevas: set[int]) -> list[tuple[int, str]]:
-    """PHP: `@param`/`@return` que repiten una firma ya tipada."""
+    """Los `@param`/`@return` de PHP que repiten una firma ya tipada."""
     avisos, inicio, etiquetas = [], None, set()
     for indice, linea in enumerate(lineas):
         n, limpia = indice + 1, linea.strip()

@@ -93,16 +93,16 @@ flowchart LR
 ```markdown
 ## Inicio rápido
 
-    npm install @abitechdev/<producto>
+    npm install @<marca>/<producto>
 
-    import { convertir } from '@abitechdev/<producto>'
+    import { convertir } from '@<marca>/<producto>'
     convertir('coleccion.json') // → 'coleccion.postman.json'
 ```
 
 ## README de un paquete publicado
 
 Para un paquete en Packagist o npm, donde el README decide si alguien lo
-instala. Modelo vigente: `abitech-sso-laravel`.
+instala.
 
 - Entre 100 y 150 líneas; el detalle va a `docs/`.
 - `README.en.md` con el mismo contenido y el enlace cruzado en la barra.
@@ -114,12 +114,9 @@ instala. Modelo vigente: `abitech-sso-laravel`.
   continua, framework o runtime y licencia.
 - Dentro de las tarjetas el Markdown no se procesa; el código va en
   `<code>`.
-- Diagrama, íconos y README se generan con `scripts/plantilla_paquete.py`
-  desde una configuración; `ejemplo_paquete.py` es la de antibot. Para más
-  de un diagrama en el mismo repositorio, `diagrama(..., base="nombre")`.
-- Con `kit.readme(t, repositorio="dueño/repo")` las imágenes y los enlaces
-  van absolutos a GitHub: npm y PyPI muestran el README fuera del repo y
-  `docs/` no viaja en el paquete.
+- Si el README se publica en npm o PyPI, las imágenes y los enlaces van
+  absolutos a GitHub: el registro lo muestra fuera del repo y `docs/` no
+  viaja en el paquete.
 
 ````markdown
 <p align="center">
@@ -134,8 +131,8 @@ instala. Modelo vigente: `abitech-sso-laravel`.
 <p align="center"><La misma frase de GitHub y del manifiesto></p>
 
 <p align="center">
-  <a href="https://packagist.org/packages/abitechdev/<paquete>"><img alt="Versión en Packagist" src="https://img.shields.io/packagist/v/abitechdev/<paquete>?style=flat&color=1c6ccc&label=packagist"></a>
-  <a href="https://github.com/abitech-dev/<repo>/actions/workflows/ci.yml"><img alt="Integración continua" src="https://img.shields.io/github/actions/workflow/status/abitech-dev/<repo>/ci.yml?branch=main&style=flat&label=integraci%C3%B3n%20continua"></a>
+  <a href="https://packagist.org/packages/<vendor>/<paquete>"><img alt="Versión en Packagist" src="https://img.shields.io/packagist/v/<vendor>/<paquete>?style=flat&color=1c6ccc&label=packagist"></a>
+  <a href="https://github.com/<dueño>/<repo>/actions/workflows/ci.yml"><img alt="Integración continua" src="https://img.shields.io/github/actions/workflow/status/<dueño>/<repo>/ci.yml?branch=main&style=flat&label=integraci%C3%B3n%20continua"></a>
   <img alt="Laravel 12 y 13" src="https://img.shields.io/badge/laravel-12%20y%2013-ff2d20?style=flat&logo=laravel&logoColor=white">
   <a href="LICENSE"><img alt="Licencia MIT" src="https://img.shields.io/badge/licencia-MIT-2ea043?style=flat"></a>
 </p>
@@ -167,7 +164,7 @@ instala. Modelo vigente: `abitech-sso-laravel`.
 
 ## Inicio rápido
 
-    composer require abitechdev/<paquete>
+    composer require <vendor>/<paquete>
 
 <El resultado que se ve al terminar, en una o dos líneas.>
 
@@ -195,31 +192,9 @@ Los pasos y lo que revisa la integración continua están en
 
 ## Licencia
 
-Copyright © <año> ABItech Perú. Licencia MIT, cuyo texto figura en
+Copyright © <año> <titular>. Licencia MIT, cuyo texto figura en
 [LICENSE](LICENSE).
 ````
-
-## Logo del paquete
-
-Todo paquete de abitech usa la misma familia, emparejada con el logo de
-ABItech. Se genera, no se dibuja a mano:
-
-```bash
-S=<carpeta de la skill preparing-repositories>/scripts
-uv run --with fonttools==4.60.1 python $S/logo_paquete.py   --nombre Anti,Bot --edicion LARAVEL --icono antibot --salida docs/imagenes
-```
-
-- Símbolo: una burbuja con el degradado de ABItech (`#0596f3` a `#1d6ccb`), el
-  ícono en blanco, una burbuja amarilla (`#fbbd1b`) y una celeste.
-- Nombre en dos tonos cuando tiene dos partes (`Anti,Bot`); en fondo claro
-  oscuro y azul, en oscuro amarillo y azul, como «ABI·tech». El amarillo no va
-  como texto sobre blanco (1.69:1).
-- Edición en gris espaciado debajo, como «PERÚ»: `LARAVEL`, `DJANGO`, `NPM`.
-  El logo es del producto; otra edición solo cambia esa línea.
-- Texto en trazos de Montserrat (OFL), para que se vea igual en todo equipo.
-- El repositorio guarda `logo-claro.svg` y `logo-oscuro.svg`; `--todo` suma
-  las versiones monocromas y `simbolo.svg` para favicon o avatar.
-- `--icono` acepta los propios de la familia o el nombre de un ícono Tabler.
 
 ## README de configuración o documentación
 

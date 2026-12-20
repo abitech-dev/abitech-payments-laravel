@@ -29,7 +29,7 @@ demás; queda solo la que, al quitarla, haría equivocarse a la IA.
 | `SKILL.md` | < 500 líneas; apoyo enlazado a un nivel | Claude Code, *Skills* |
 | `description` de skill | ≤ 1024 caracteres, lo esencial primero | Agent Skills spec |
 | Línea | ≤ 80 caracteres | propio |
-| Reglas al tocar un archivo | objetivo ≤ 15 mil tokens; una pantalla, ≤ 20 mil | propio (`validate.py --costo`) |
+| Reglas al tocar un archivo | objetivo ≤ 23 mil tokens; una pantalla, ≤ 31 mil | propio; `devkit check` da el costo de sus `muestras` |
 
 ## Tabla anti-vanilla
 

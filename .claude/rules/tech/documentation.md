@@ -30,6 +30,7 @@ en un solo sitio. La documentación se versiona y se revisa con el código
 | `README.md` | qué es, requisitos, puesta en marcha, enlaces a `docs/`; su forma, en `tech/readme.md` |
 | `CHANGELOG.md` | cambios por versión; cuándo y cómo, en `tech/repository.md` |
 | `docs/README.md` | índice de `docs/` con una línea por documento |
+| `docs/index.md` | portada del sitio, si el proyecto publica uno |
 | `docs/tutoriales/` | aprender haciendo: un recorrido completo que funciona |
 | `docs/guias/` | lograr una tarea: despliegue, restaurar, alta de un recurso |
 | `docs/referencia/` | consultar datos exactos: API, configuración, plantillas |
@@ -70,17 +71,22 @@ Una carpeta sin documentos no se crea. En un proyecto pequeño basta
    desde el código cuando se pueda (OpenAPI, esquemas).
 5. **Explicación.** El porqué y el contexto, con diagrama si aclara; sin
    pasos.
-6. **ADR.** Solo para una decisión cara de revertir cuyo porqué
+6. **Portada.** Queda fuera de Diátaxis y convence antes de enseñar.
+   Oraciones completas con sujeto y verbo, el beneficio antes que el
+   mecanismo y una salida real del sistema. Cada cifra lleva su fuente y
+   cada afirmación, una ruta, un comando o una salida que la respalde.
+   El README la resume y enlaza; no se escriben dos aperturas distintas.
+7. **ADR.** Solo para una decisión cara de revertir cuyo porqué
    preguntará quien llegue (stack, ramas, modelo de datos, proveedor); lo
    demás va a una explicación o al commit. Título, estado (propuesta,
    aceptada, reemplazada por NNNN), contexto, decisión y consecuencias. No
    se edita una aceptada: se escribe otra que la reemplaza.
-7. **Estilo** (Google). Presente, voz activa, frases cortas, términos
+8. **Estilo** (Google). Presente, voz activa, frases cortas, términos
    del dominio iguales en todo el proyecto; código en bloques con
    lenguaje; fechas ISO 8601; imágenes con texto alternativo.
-8. **Vigencia.** Un cambio de comportamiento actualiza su documento en
+9. **Vigencia.** Un cambio de comportamiento actualiza su documento en
    el mismo cambio; un documento que ya no aplica se borra, no se marca
    «obsoleto».
-9. **Trabajo en curso.** El plan o el análisis de una tarea va en
+10. **Trabajo en curso.** El plan o el análisis de una tarea va en
    `tmp/`, que el `.gitignore` del proyecto excluye. Se borra al cerrar la
    tarea; nada versionado lo enlaza. La decisión que deja, en un ADR.

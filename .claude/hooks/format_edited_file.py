@@ -1,8 +1,7 @@
-"""Hook PostToolUse (Edit|Write): formatea el archivo editado con la
-herramienta que el proyecto ya use. Si no la tiene instalada, no hace nada.
+"""Hook PostToolUse que formatea el archivo con la herramienta del proyecto.
 
-Lo que un linter no corrige solo vuelve a la IA con código 2.
-Herramientas por lenguaje: `FORMATEADORES`.
+Sin la herramienta instalada no hace nada. Lo que el linter no corrige por
+sí solo vuelve a la IA con código 2.
 """
 
 import json
@@ -47,7 +46,7 @@ def php(raiz: Path, archivo: Path) -> str | None:
 
 
 def alcance_de_lint(raiz: Path) -> list[Path]:
-    """Carpetas que el script `lint` del proyecto revisa; vacío: todo."""
+    """Carpetas que revisa el script `lint` del proyecto; vacío si revisa todo."""
     package = raiz / "package.json"
     script = json.loads(package.read_text(encoding="utf-8")).get("scripts", {}).get("lint", "") if package.exists() else ""
     if "eslint" not in script:

@@ -58,7 +58,7 @@ En este orden; la sección que no aplica se omite.
 | Documentación | tabla `Quiero…` \| `Documento`, con enlaces a `docs/` |
 | Estructura | árbol corto de carpetas, una línea cada una, o su tabla dentro de `<details>` |
 | Contribuir | ramas, PR y comandos de prueba, o enlace a `CONTRIBUTING.md` |
-| Licencia | siempre al final, en tercera persona: «Copyright © 2026 ABItech Perú. Todos los derechos reservados.» y «Software propietario. Las condiciones de uso figuran en LICENSE.»; si es abierta, «Licencia MIT, cuyo texto figura en LICENSE.» |
+| Licencia | siempre al final, en tercera persona: «Copyright © <año> <titular>. Todos los derechos reservados.» y «Software propietario. Las condiciones de uso figuran en LICENSE.»; si es abierta, «Licencia MIT, cuyo texto figura en LICENSE.» |
 
 - Mal: «## 🚀 Instalación» y un párrafo que explica qué instalar.
 - Bien: «## Inicio rápido» y un bloque `bash` con el clon y el comando que
