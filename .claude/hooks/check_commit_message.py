@@ -1,8 +1,7 @@
 """Rechaza un mensaje de commit que incumpla `core/03-git-commits.md`.
 
-Hook PreToolUse de Claude Code (Bash|PowerShell): lee el comando por stdin y
-sale con 2. Hook commit-msg de git (`--archivo <ruta>`): sale con 1, sea
-cual sea el agente o la persona. Solo biblioteca estándar.
+Como hook PreToolUse lee el comando por stdin y sale con 2; como hook
+commit-msg de git (`--archivo <ruta>`) sale con 1, sea quien sea el autor.
 """
 
 import json
@@ -19,7 +18,7 @@ TIPOS = ["feat", "fix", "docs", "style", "refactor", "perf", "test", "build", "c
 # Terminaciones que delatan pasado o gerundio en el verbo inicial.
 NO_IMPERATIVO = ("ado", "ido", "ando", "endo")
 
-# Los pies de Conventional Commits y de git, como «Refs #12», sí los llevan.
+# Los pies de Conventional Commits y de git sí llevan «:» (`Refs: #12`).
 PIE = re.compile(r"^\s*(BREAKING[ -]CHANGE|Refs|Closes|Fixes|See-also|Reviewed-by|Acked-by|Signed-off-by):\s", re.I)
 
 # Las opciones de git antes del verbo, con su valor si lo llevan (`-C ruta`).

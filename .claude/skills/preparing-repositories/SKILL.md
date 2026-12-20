@@ -34,9 +34,6 @@ ls -a
 de memoria. Cada comando de «Inicio rápido» se corre en una copia limpia
 o en el entorno local del proyecto.
 
-**Logo de un paquete.** Con `scripts/logo_paquete.py`, según «Logo del paquete»
-en [templates.md](templates.md).
-
 **4. Vista previa.**
 
 - Con interfaz: capturas del ambiente `uat` con el navegador, a 1280×800,

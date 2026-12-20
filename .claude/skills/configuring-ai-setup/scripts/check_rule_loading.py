@@ -1,12 +1,9 @@
-"""Prueba de carga real: abre una sesión de Claude Code sin interfaz, le
-hace leer cada archivo y registra con el hook InstructionsLoaded qué
-reglas cargó de verdad.
+"""Abre una sesión de Claude Code sin interfaz, le hace leer cada archivo y
+registra con el hook InstructionsLoaded qué reglas cargó de verdad.
 
-Uso:
     python check_rule_loading.py [raiz] RUTA [RUTA ...]
 
-Requiere el CLI `claude` en el PATH. Gasta una llamada corta a Haiku por
-archivo.
+Requiere `claude` en el PATH y gasta una llamada corta a Haiku por archivo.
 """
 
 import json

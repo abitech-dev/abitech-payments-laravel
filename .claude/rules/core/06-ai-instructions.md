@@ -81,7 +81,8 @@ que la IA no deduce del código y cuya ausencia la haría equivocarse.
 - **`project/` concreta o endurece `tech/`, nunca la relaja en
   silencio.** Una excepción se anota en la regla del proyecto con su
   motivo. Ninguna capa concede excepciones de `core/05`.
-- **Repositorio central privado** con la base global y cada proyecto,
+- **Repositorio de configuración privado** con la base global y cada
+  proyecto,
   que se copian a cada destino. La copia física es obligatoria: una
   regla de proyecto enlazada desde fuera no se carga. Su ruta y sus
   comandos van en `CLAUDE.local.md` de cada proyecto, que no se
@@ -103,15 +104,15 @@ que la IA no deduce del código y cuya ausencia la haría equivocarse.
     sus hooks registrados con `${CLAUDE_PROJECT_DIR}` y sus plugins
     (`enabledPlugins`, `extraKnownMarketplaces`).
   - Ni `CLAUDE.md` ni `project/` nombran una ruta de la máquina ni el
-    repositorio central. Eso va en `CLAUDE.local.md`.
+    repositorio de configuración. Eso va en `CLAUDE.local.md`.
   - `.gitignore` deja pasar todo `.claude/` salvo `settings.local.json`.
   - La base de la máquina se excluye con `claudeMdExcludes` y los hooks
     globales ceden ante la copia del proyecto: nada corre dos veces.
   - Una skill de `~/.claude` tapa a la del proyecto con el mismo nombre.
-    Son la misma copia; `validate.py` avisa si divergen.
+    Son la misma copia; `devkit check` avisa si divergen.
 - **Plugins de uso general** (diseño de interfaz, por ejemplo) van en la
   base: `enabledPlugins` del `settings.json` global, versionado en el
-  repositorio central.
+  repositorio de configuración.
 
 ## Nombres
 

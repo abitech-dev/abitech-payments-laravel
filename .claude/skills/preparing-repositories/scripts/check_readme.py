@@ -1,9 +1,8 @@
-"""Revisa un README contra `tech/readme.md`: forma, enlaces, imágenes y relleno.
+"""Revisa forma, enlaces, imágenes y relleno de un README según `tech/readme.md`.
 
-Uso:
     python check_readme.py [ruta/README.md]
 
-Sale con 1 si hay errores. No juzga el contenido: eso lo hace quien lo lee.
+Sale con 1 si hay errores. El contenido lo juzga quien lo lee.
 """
 
 import re

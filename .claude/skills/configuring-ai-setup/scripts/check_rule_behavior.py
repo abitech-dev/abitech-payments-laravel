@@ -1,30 +1,35 @@
-"""Prueba de comportamiento: pide a una sesión real de Claude Code tareas
-pequeñas y comprueba que la respuesta siga la regla que cada caso cita.
+"""Pide tareas pequeñas a una sesión real de Claude Code y comprueba que cada
+respuesta siga la regla que cita su caso. Gasta una llamada corta por caso.
 
-Uso:
-    python check_rule_behavior.py [raiz] [--modelo haiku] [--muestras 3] [--solo core/01]
-                                  [--casos archivo.json]
+    python check_rule_behavior.py [raiz] [--modelo haiku] [--muestras 3]
+                                  [--solo core/01] [--casos archivo.json]
 
-Con `--muestras N` cada caso corre N veces y pasa por mayoría: la respuesta
-de un modelo no es determinista y una sola corrida confunde ruido con regla.
-
-Casos de la base en `rule-cases.json`, junto a este script; del proyecto,
-en `<raiz>/.claude/rule-cases.json`; los de la biblioteca, en `--casos`, que
-arma `devkit test`. Gasta una llamada corta por caso.
+Con `--muestras N` pasa por mayoría, porque un modelo no es determinista.
 """
 
 import json
+import os
 import re
 import subprocess
 import sys
+from dataclasses import dataclass
 from pathlib import Path
 
 sys.stdout.reconfigure(encoding="utf-8")
 
 TIEMPO_MAXIMO = 300
+# Lo que responde `claude -p` cuando la máquina no inició sesión.
+SIN_SESION = "Not logged in"
+# Deja fuera la configuración de usuario, con sus reglas, hooks, skills y MCP.
+AISLADA = ("--setting-sources", "project,local", "--strict-mcp-config")
+
+
+class SinSesion(Exception):
+    pass
 
 
 def casos(raiz: Path, extra: list[Path] = ()) -> list[dict]:
+    """Casos de la base, del proyecto y de `--casos`, que arma `devkit test`."""
     lista = []
     for archivo in (Path(__file__).with_name("rule-cases.json"), raiz / ".claude" / "rule-cases.json", *extra):
         if archivo.exists():
@@ -32,12 +37,28 @@ def casos(raiz: Path, extra: list[Path] = ()) -> list[dict]:
     return lista
 
 
-def responder(raiz: Path, prompt: str, modelo: str) -> str:
+@dataclass(frozen=True)
+class Respuesta:
+    texto: str
+    costo_usd: float
+
+
+def responder(raiz: Path, prompt: str, modelo: str, aislada: bool = False) -> Respuesta:
+    """Una sesión de `claude -p`; `aislada` no carga la configuración de usuario."""
+    orden = ["claude", "-p", prompt, "--model", modelo, "--allowedTools", "Read", "--max-turns", "8",
+             "--output-format", "json", "--no-session-persistence", *(AISLADA if aislada else ())]
+    entorno = {**os.environ, "CLAUDE_CODE_DISABLE_AUTO_MEMORY": "1"} if aislada else None
     salida = subprocess.run(
-        ["claude", "-p", prompt, "--model", modelo, "--allowedTools", "Read", "--max-turns", "8"],
-        cwd=raiz, capture_output=True, text=True, encoding="utf-8", timeout=TIEMPO_MAXIMO, check=False,
+        orden, cwd=raiz, env=entorno, capture_output=True, text=True, encoding="utf-8",
+        timeout=TIEMPO_MAXIMO, check=False,
     )
-    return salida.stdout.strip()
+    if salida.returncode != 0 and SIN_SESION in f"{salida.stdout}{salida.stderr}":
+        raise SinSesion
+    try:
+        datos = json.loads(salida.stdout)
+    except ValueError:
+        return Respuesta(salida.stdout.strip(), 0.0)
+    return Respuesta(str(datos.get("result", "")).strip(), float(datos.get("total_cost_usd") or 0))
 
 
 def aprueba(aciertos: int, muestras: int) -> bool:
@@ -81,9 +102,18 @@ def main() -> int:
     if not lista:
         print("Sin casos.")
         return 1
+    try:
+        return probar(raiz, lista, modelo, muestras)
+    except SinSesion:
+        print("claude no tiene sesión en esta máquina; ábrala con `claude` y /login, y repita.")
+        return 2
+
+
+def probar(raiz: Path, lista: list[dict], modelo: str, muestras: int) -> int:
     fallidos = 0
     for caso in lista:
-        corridas = [(r, fallos(caso, r)) for r in (responder(raiz, caso["prompt"], modelo) for _ in range(muestras))]
+        textos = (responder(raiz, caso["prompt"], modelo).texto for _ in range(muestras))
+        corridas = [(r, fallos(caso, r)) for r in textos]
         aciertos = sum(not problemas for _, problemas in corridas)
         paso = aprueba(aciertos, muestras)
         fallidos += not paso

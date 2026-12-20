@@ -15,41 +15,42 @@ procedimiento y sus comprobaciones.
 - [ ] 1. Elegir mecanismo, capa y nombre (tablas de core/06)
 - [ ] 2. Buscar el archivo del tema: ampliar antes que crear; una idea, un sitio
 - [ ] 3. Escribir con el formato de core/08
-- [ ] 4. scripts/validate.py <raiz>              → 0 errores
+- [ ] 4. devkit check <proyecto>; la base, devkit check global   → 0 errores
 - [ ] 5. scripts/check_rule_loading.py <raiz> <archivo>   (si cambió una regla)
 - [ ] 6. scripts/check_rule_behavior.py <raiz>   (si cambió lo que una regla ordena)
 - [ ] 7. scripts/check_hooks.py <raiz> "<prompt>" <herramienta>   (si cambió un hook)
 - [ ] 8. Cambio grande: subagente `auditing-instructions`
-- [ ] 9. Guardar en el repositorio central y commit (`CLAUDE.local.md`)
+- [ ] 9. Guardar en el repositorio de configuración y commit (`CLAUDE.local.md`)
 ```
 
-**Proyecto nuevo.** Se da de alta en el repositorio central con su
+**Proyecto nuevo.** Se da de alta en el repositorio de configuración con su
 perfil, lo que suma o quita, sus prácticas (skill
 `choosing-delivery-strategy`) y sus muestras; el procedimiento está en
 el README de ese repositorio. Una tecnología sin regla se escribe en el
 proyecto y al guardar pasa a la biblioteca, nunca a la base global.
 
-**Sincronización.** La ruta del repositorio central y los comandos de
+**Sincronización.** La ruta del repositorio de configuración y los comandos de
 este proyecto están en su `CLAUDE.local.md`, que no se versiona.
 
 Los scripts se ejecutan, no se leen:
 
 ```bash
 S=<carpeta de esta skill>/scripts
-python $S/validate.py . --costo resources/js/Pages/X.vue
 python $S/check_rule_loading.py . resources/js/Pages/X.vue app/Models/Y.php
 python $S/check_rule_behavior.py . --modelo haiku
 python $S/check_hooks.py . "Usa PowerShell para: git commit --dry-run -m 'x'" "PowerShell(git commit:*)"
 ```
 
-**validate.py** — líneas (reglas y `CLAUDE.md` < 200, `SKILL.md` < 500),
-frontmatter, `paths` sin archivos, referencias rotas, nombres fuera de
-convención, títulos en mayúsculas, frases repetidas entre reglas, copias
+**devkit check** — el validador del motor: líneas (reglas y `CLAUDE.md`
+< 200, `SKILL.md` < 500), frontmatter, `paths` sin archivos, referencias
+rotas, nombres fuera de convención, frases repetidas entre reglas, copias
 desfasadas o cargadas dos veces, `name`/`description` de skills y forma
-de los hooks. `--costo` dice qué reglas cargan al tocar un archivo,
-cuánto pesan y si pasan el objetivo de `core/08`. En el repositorio central,
-`--base global --biblioteca library .` valida la base y la biblioteca sin
-instalarlas, como hace el CI.
+de los hooks. Este pack le suma historial, títulos en mayúsculas y el
+ancho de las reglas propias. Da el costo de cada archivo de `muestras`
+del proyecto y pasar de 31 mil tokens es error; el objetivo de `core/08`
+lo juzga quien escribe. Para medir otro archivo, se suma a `muestras`.
+`devkit check global` valida la base y la biblioteca, como hace la CI con
+`devkit --central . check`.
 
 **check_rule_loading.py** — sesión real con el hook
 `InstructionsLoaded`: pasa si la regla aparece al tocar su archivo y no
@@ -60,7 +61,7 @@ su copia.
 comprueba la respuesta contra patrones. Casos de la base en
 `scripts/rule-cases.json`, del proyecto en `.claude/rule-cases.json` y de
 la biblioteca junto a cada regla (`<regla>.cases.json`), que suma
-la prueba del repositorio central. Un caso vale si falla sin su regla. Uno que
+la prueba del repositorio de configuración. Un caso vale si falla sin su regla. Uno que
 falla con ella delata una regla ambigua: se corrige la regla, no el caso.
 
 **check_hooks.py** — sesión real con `--debug hooks`: pasa si el hook
@@ -74,7 +75,7 @@ sesión cita su motivo. Probar cada vía (Bash y PowerShell).
   no esa tecnología.
 - `@import` en `CLAUDE.md` ordena pero no ahorra contexto; los
   comentarios HTML de bloque sí se quitan antes de cargar.
-- Restaurar desde el repositorio central pisa lo editado en el destino
+- Aplicar desde el repositorio de configuración pisa lo editado en el destino
   sin guardar: se guarda primero.
 - Skill con efectos sin `disable-model-invocation: true`: puede lanzarse
   sola.

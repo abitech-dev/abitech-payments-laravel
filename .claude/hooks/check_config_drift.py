@@ -1,9 +1,7 @@
-"""Avisa al abrir sesión si el proyecto difiere de su configuración guardada.
+"""Hook SessionStart que avisa si el proyecto difiere de su configuración.
 
-Hook SessionStart de Claude Code: corre `devkit status .` en la carpeta de
-la sesión, avisa si el repositorio de configuración no trajo lo nuevo de
-`origin` y sugiere dar de alta un repositorio que no figura. Calla sin
-`devkit` o si falla, para no frenar el inicio. Solo biblioteca estándar.
+También avisa si la configuración no trajo lo nuevo de `origin` y sugiere
+dar de alta un repositorio que no figura. Calla si `devkit` falta o falla.
 """
 
 import json
@@ -13,9 +11,9 @@ import shutil
 import subprocess
 import sys
 
-# Segundos; un proyecto local responde en uno o dos.
-ESPERA = 10
-RESUMEN = re.compile(r"^(?P<proyecto>\S+)(?: \([\w-]+\))?: (?P<total>\d+) diferencias$")
+# Un proyecto local responde en uno o dos.
+SEGUNDOS_DE_ESPERA = 10
+RESUMEN = re.compile(r"^(?P<proyecto>\S+)(?: \([\w-]+\))?: (?P<total>\d+) diferencias?$")
 ATRASO = re.compile(r"^(?P<repositorio>\S+): hay cambios en origin sin traer; corra `(?P<comando>[^`]+)`\.$",
                     re.MULTILINE)
 SIN_DESTINO = "Ningún proyecto tiene su destino en"
@@ -38,7 +36,7 @@ def aviso(carpeta: str) -> str | None:
         return None
     try:
         estado = subprocess.run([devkit, "status", "."], cwd=carpeta, capture_output=True, text=True,
-                                encoding="utf-8", errors="replace", timeout=ESPERA, check=False)
+                                encoding="utf-8", errors="replace", timeout=SEGUNDOS_DE_ESPERA, check=False)
     except (OSError, subprocess.TimeoutExpired):
         return None
     if estado.returncode == 2 and estado.stderr.startswith(SIN_DESTINO):
@@ -49,7 +47,8 @@ def aviso(carpeta: str) -> str | None:
     encontrado = resumen(estado.stdout)
     if encontrado:
         proyecto, total = encontrado
-        mensajes.append(f"devkit: {proyecto} difiere de su configuración guardada ({total} diferencias). "
+        diferencias = "1 diferencia" if total == "1" else f"{total} diferencias"
+        mensajes.append(f"devkit: {proyecto} difiere de su configuración guardada ({diferencias}). "
                         f"Revíselo con `devkit status {proyecto}` antes de editar sus reglas.")
     mensajes += [f"devkit: {atraso['repositorio']} tiene reglas nuevas en origin. "
                  f"Tráigalas con `{atraso['comando']}` y luego `devkit apply .`."
